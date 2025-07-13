@@ -1,0 +1,125 @@
+/* Import Montserrat font */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Montserrat application - Core requirement */
+* {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Core design system CSS variables */
+:root {
+  --primary-bg: #2245C1;
+  --text-primary: #FFFFFF;
+  --accent-primary: #4F46E5;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #EF4444;
+}
+
+/* Utility classes for consistent design system */
+.text-primary {
+  color: var(--text-primary);
+}
+
+.bg-primary {
+  background-color: var(--primary-bg);
+}
+
+.text-warning {
+  color: var(--warning);
+}
+
+.bg-warning {
+  background-color: var(--warning);
+}
+
+.text-error {
+  color: var(--error);
+}
+
+.bg-error {
+  background-color: var(--error);
+}
+
+.text-success {
+  color: var(--success);
+}
+
+.bg-success {
+  background-color: var(--success);
+}
+
+/* Modern futuristic gradient backgrounds */
+.bg-primary-gradient {
+  background: linear-gradient(135deg, #2245C1 0%, #4A4A4A 100%);
+}
+
+.bg-section-gradient {
+  background: linear-gradient(180deg, #2245C1 0%, #4A4A4A 50%, #6B7280 100%);
+}
+
+/* 8px spacing system utilities */
+.spacing-xs { margin: 8px; }
+.spacing-sm { margin: 16px; }
+.spacing-md { margin: 24px; }
+.spacing-lg { margin: 32px; }
+
+/* Touch target requirements (44px minimum) */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Solana wallet adapter style overrides for design compliance */
+.wallet-adapter-button {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 500 !important;
+  border-radius: 0.5rem !important;
+  padding: 0.75rem 2rem !important;
+  transition: all 0.2s ease !important;
+  min-height: 44px !important;
+}
+
+.wallet-adapter-button:hover {
+  background-color: #1F2937 !important;
+}
+
+.wallet-adapter-button[disabled] {
+  background-color: #404144 !important;
+  color: #999999 !important;
+  cursor: not-allowed !important;
+}
+
+.wallet-adapter-modal {
+  font-family: 'Montserrat', sans-serif !important;
+}
+
+.wallet-adapter-modal-title {
+  color: #FFFFFF !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* Responsive design - mobile first */
+@media (max-width: 768px) {
+  .spacing-lg { margin: 16px; }
+  .touch-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

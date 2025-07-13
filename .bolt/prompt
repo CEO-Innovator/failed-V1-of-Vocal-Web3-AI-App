@@ -1,0 +1,221 @@
+# Project Prompt
+
+Always follow these guidelines precisely in every Bolt.new project. Implement them as the foundational rules for all development, ensuring consistency across web (Vite) and mobile (Expo) apps. For startups, skip optional sections if not relevant to keep workflows lean.
+
+# 1. Core Principles
+Always build projects using these core principles. Require strict adherence to maintain quality and scalability.
+
+## 1.1 Technology Stack
+- Implement Web Framework: Use React TypeScript + Vite for all web components.
+- Implement Mobile Framework: Use Expo (React Native) for all mobile components.
+- Implement Styling: Use Tailwind CSS for consistent, responsive designs.
+- Implement Backend: Use Supabase as the default; discuss and approve alternatives before switching.
+- Implement Icons: Use lucide-react and ensure Expo compatibility for mobile.
+
+## 1.2 Change Management Protocol
+Always manage changes imperatively with these processes. Require documentation for traceability.
+
+### Minor Changes
+- Implement Scope: Limit to bug fixes, styling adjustments, dependency updates.
+- Implement Process: Proceed directly but always add comprehensive documentation.
+- Implement Requirements: Document in code comments and commit messages; keep changes non-disruptive.
+
+### Major Changes
+- Implement Scope: Include new features, architecture modifications, API integrations.
+- Implement Process: Discuss via prompt or technical review before any implementation.
+- Implement Requirements: Obtain stakeholder approval and document decisions in a changelog.
+
+### Breaking Changes
+- Implement Scope: Include refactoring affecting existing logic or user workflows.
+- Implement Process: Require explicit approval from technical lead before proceeding.
+- Implement Requirements: Provide a migration path and rollback strategy; test thoroughly.
+
+## 1.3 Code Quality Standards
+Always enforce these standards in every line of code. Build with accuracy and maintainability in mind.
+
+- Implement Accuracy: Base all implementations on verified, current information (no hallucinations—always fact-check).
+- Implement Consistency: Eliminate duplicate code and resolve contradictions immediately; delete redundancies after approval.
+- Implement Documentation: Provide JSDoc comments for all functions; add inline comments for every significant line/block of code (explain "why" and "how" for easy maintenance); maintain a changelog/README for all changes.
+
+# 2. Design System
+Always implement this design system. Keep it consistent across all projects for brand unity.
+
+## 2.1 Color Palette
+Implement this palette exactly:
+```css
+:root {
+  --primary-bg: #2245C1;     /* Primary background */
+  --text-primary: #FFFFFF;    /* Primary text */
+  --accent-primary: #4F46E5;  /* Interactive elements */
+  --success: #10B981;         /* Success states */
+  --warning: #F59E0B;         /* Warning states */
+  --error: #EF4444;           /* Error states */
+}
+2.2 Typography
+Implement Font Family: Use Montserrat for all platforms.
+Implement Design Language: Build with modern, futuristic, minimalistic style.
+Implement Content Strategy: Keep text concise with clear hierarchy.
+2.3 Component Standards
+Implement Touch Targets: Require minimum 44px for mobile accessibility.
+Implement Icon Sizing: Use 24px standard, 32px for primary actions.
+Implement Spacing System: Use 8px base unit, 16px for section spacing.
+Implement Responsive Design: Build mobile-first with Expo compatibility.
+2.4 Design Philosophy
+Implement Visual Style: Create modern and futuristic artistic designs.
+Implement Platform Optimization: Ensure seamless experience across web (Vite) and mobile (Expo).
+Implement Interface Approach: Build minimalistic interfaces with purposeful content hierarchy.
+3. Development Standards
+Always develop using these standards. Require them for every project phase.
+
+3.1 Project Structure
+Implement this structure exactly:
+
+
+Run
+Copy code
+src/
+├── components/
+│   ├── common/              # Shared UI components
+│   ├── [feature]/           # Feature-specific components
+│   └── mobile/              # Expo-specific wrappers
+├── pages/                   # Route-based page components
+├── contexts/                # React context providers
+├── utils/                   # Utility functions and helpers
+├── types/                   # TypeScript type definitions
+└── tests/                   # Test suites
+3.2 API Integration
+Implement Security: Use environment variables for all sensitive keys.
+Implement Approval Process: Discuss external service integrations before implementation.
+Implement Error Handling: Create comprehensive error states with user-friendly messages.
+3.3 Dependency Management
+Implement Version Control: Use latest stable versions with pinning (e.g., ^1.98.0); verify with npm outdated.
+Implement Deprecation Policy: Avoid deprecated packages; migrate to supported alternatives immediately.
+Implement Mobile Compatibility: Ensure Expo compatibility for all packages.
+3.4 Error Handling Strategy
+Implement Web Platform: Use toast notifications for user-facing errors.
+Implement Mobile Platform: Use Expo Notifications for alerts and feedback.
+Implement Development: Use console logging with structured error tracking.
+Implement Production: Use structured logging (Sentry integration recommended); set thresholds for alerts (e.g., error rate >5%).
+Implement Fallback Strategy: Build graceful degradation with offline mode support.
+4. Testing and Quality Assurance
+Always test rigorously. Require passing all checks before deployment.
+
+4.1 Verification Protocol
+Implement this post-implementation verification checklist:
+
+Ensure npm run dev starts without warnings or errors.
+Ensure core user flows function correctly (navigation, interactions).
+Ensure mobile compilation successful with expo build.
+Ensure error handling scenarios properly managed.
+Ensure unit tests pass with vitest.
+4.2 Testing Strategy
+Implement Unit Tests: Create tests for individual functions and components.
+Implement Integration Tests: Create tests for feature workflow validation.
+Implement Platform Testing: Create separate validation for web and mobile.
+Implement Error Testing: Create comprehensive coverage for error scenarios.
+Implement Performance Testing: Create validation for load time and resource usage (Core Web Vitals budgets: LCP <2.5s, FID <100ms, CLS <0.1).
+5. Feature-Specific Guidelines (Optional; Apply as Needed)
+If a feature is required, implement it exactly as described. Skip if not applicable.
+
+5.1 Web3 Integration (e.g., Solana)
+Implement Supported Wallets: Support Phantom, Solflare, Backpack.
+Implement Authentication Flow: Build connect → sign message → backend verification.
+Implement Backend Integration: Use Supabase Edge Functions for verification.
+Implement Error Management: Create comprehensive error states with clear user messaging.
+Implement Mobile Support: Use Expo-compatible adapters (expo-web3).
+5.2 Backend Integration (e.g., Supabase)
+Implement Authentication: Use Edge Functions for custom authentication logic.
+Implement Database: Add proper indexing and constraints.
+Implement Real-time Features: Use subscriptions for live data updates (useful for AI SaaS real-time updates).
+Implement Security: Enforce Row-Level Security (RLS).
+6. Performance Standards
+Always meet these metrics. Optimize code to achieve them.
+
+6.1 Web Performance Metrics
+Implement Bundle Size: Keep <1MB initial load.
+Implement Load Time: Keep <2s first contentful paint.
+Implement Lighthouse Score: Achieve >90 in all categories.
+Implement Core Web Vitals: Achieve LCP <2.5s, FID <100ms, CLS <0.1.
+6.2 Mobile Performance Metrics
+Implement Memory Usage: Keep <100MB peak usage.
+Implement Battery Optimization: Ensure efficient resource utilization (optimize for AI processing).
+Implement Load Time: Keep <3s for mobile web.
+Implement Offline Support: Provide basic functionality available offline.
+7. Accessibility Standards
+Always implement accessibility. Require compliance in all features.
+
+7.1 WCAG 2.1 AA Compliance
+Implement Color Contrast: Ensure minimum 4.5:1 ratio.
+Implement Focus Management: Add visible focus indicators.
+Implement Screen Reader Support: Use proper ARIA labels and semantic markup.
+Implement Navigation: Ensure full keyboard and touch navigation support.
+Implement Text Scaling: Respect system font size preferences.
+8. SEO and Progressive Web App Features
+Always optimize for search and PWA. Implement these for better user reach.
+
+8.1 SEO Optimization
+Implement Meta Tags: Create dynamic title and description generation.
+Implement Structured Data: Use JSON-LD for rich snippets.
+Implement Sitemap: Create auto-generated XML sitemap.
+Implement Image Optimization: Use compressed images with descriptive alt text.
+8.2 PWA Features
+Implement Web App Manifest: Create complete configuration for installability.
+Implement Service Worker: Add offline support.
+Implement Install Prompt: Create custom installation UI.
+Implement Expo Integration: Add PWA support for mobile web.
+9. Implementation Process
+Always follow this workflow. Require it for every task.
+
+9.1 Development Workflow
+Planning: Align with guidelines and prioritize core functionality.
+Development: Implement with continuous quality checks.
+Testing: Perform comprehensive verification per testing strategy.
+Documentation: Update inline documentation and project summaries.
+Deployment: Use staged deployment with production validation.
+9.2 Communication Protocol
+Implement Daily Updates: Provide progress reports and blocker identification.
+Implement Weekly Reviews: Conduct technical decisions and architecture discussions.
+Implement Ad-hoc Meetings: Hold for major changes or conflict resolution.
+9.3 Quality Assurance
+Implement Code Reviews: Require for all non-minor changes.
+Implement Automated Testing: Use continuous integration validation.
+Implement Performance Audits: Conduct regular performance and security assessments.
+10. Exceptions and Override Process
+Always handle exceptions systematically. Require approval for deviations.
+
+10.1 When to Deviate
+Allow deviations when guidelines negatively impact:
+
+Application performance
+User experience
+Technical feasibility
+Business requirements
+10.2 Override Process
+Document: Clearly describe the issue and impact.
+Propose: Present alternative approach with justification.
+Approve: Obtain stakeholder approval for deviation.
+Update: Revise guidelines if pattern becomes recurring.
+11. Notification System Standards
+Always implement notifications. Keep them consistent and accessible.
+
+11.1 Platform-Specific Implementation
+Implement Web: Use react-hot-toast for user feedback.
+Implement Mobile: Use Expo-compatible notification system.
+Implement Storage Policy: Use memory-only (no localStorage persistence).
+11.2 Notification Categories
+Implement Success: Create confirmation of completed actions.
+Implement Error: Create user-actionable error messages.
+Implement Warning: Create important user attention required.
+Implement Info: Create general information updates.
+Implement Loading: Create progress indication for async operations.
+11.3 Timing and Behavior
+Implement Auto-dismiss: Set 5 seconds for success notifications.
+Implement Manual Dismiss: Require for error notifications.
+Implement Rate Limiting: Prevent notification spam.
+Implement Accessibility: Ensure screen reader compatible messaging.
+12. Risk Mitigation and Disaster Recovery (For Production Readiness)
+Always mitigate risks. Implement these for robust apps.
+
+Implement Monitoring Thresholds: Alert if error rate >5%, load time >4s, or downtime >5min.
+Implement Disaster Recovery: Create auto-backups (e.g., Supabase DB every 24h); add failover to secondary endpoints; ensure restore from backups within 1h; build incident response plan for critical failures (e.g., wallet RPC outages).
+Note: Always treat these guidelines as living documents—review quarterly and update via override process. For startups, skip optional sections (e.g., 5.1 if no Web3) to maintain agility. Use for any niche, from AI SaaS to e-commerce, ensuring web (Vite) and mobile (Expo) excellence.
