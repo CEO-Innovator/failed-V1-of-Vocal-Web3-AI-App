@@ -19,11 +19,11 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
     return (
       <div className="min-h-screen bg-primary-gradient flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-text-primary mx-auto mb-4"></div>
-          <div className="text-text-primary text-xl font-montserrat font-500">
+          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-white mx-auto mb-4"></div>
+          <div className="text-white text-xl font-montserrat font-500">
             Authenticating...
           </div>
-          <div className="text-text-primary/80 text-sm font-montserrat mt-2">
+          <div className="text-white/80 text-sm font-montserrat mt-2">
             Verifying your access
           </div>
         </div>
@@ -37,15 +37,15 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
       <div className="min-h-screen bg-primary-gradient flex items-center justify-center px-4">
         <div className="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20 max-w-md w-full text-center">
           <div className="text-error text-5xl mb-4">⚠️</div>
-          <h2 className="text-text-primary text-xl font-montserrat font-600 mb-4">
+          <h2 className="text-white text-xl font-montserrat font-600 mb-4">
             Authentication Error
           </h2>
-          <p className="text-text-primary/80 font-montserrat mb-6">
+          <p className="text-white/80 font-montserrat mb-6">
             {error}
           </p>
           <button
             onClick={() => window.location.href = '/'}
-            className="bg-black text-text-primary px-6 py-3 rounded-lg font-montserrat font-500 hover:bg-gray-800 transition-colors touch-target"
+            className="bg-black text-white px-6 py-3 rounded-lg font-montserrat font-500 hover:bg-gray-800 transition-colors touch-target"
           >
             Go Home
           </button>
