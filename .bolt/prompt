@@ -1,6 +1,6 @@
-# Project Prompt
+# Global System Prompt
 
-Always follow these guidelines precisely in every Bolt.new project. Implement them as the foundational rules for all development, ensuring consistency across web (Vite) and mobile (Expo) apps. For startups, skip optional sections if not relevant to keep workflows lean.
+Always follow the these Global System Prompt Guidelines precisely in every project. Implement them as the foundational rules for all development, ensuring consistency across web (Vite) and mobile (Expo) apps. For AI Saas related startup,
 
 # 1. Core Principles
 Always build projects using these core principles. Require strict adherence to maintain quality and scalability.
@@ -114,17 +114,9 @@ Implement Integration Tests: Create tests for feature workflow validation.
 Implement Platform Testing: Create separate validation for web and mobile.
 Implement Error Testing: Create comprehensive coverage for error scenarios.
 Implement Performance Testing: Create validation for load time and resource usage (Core Web Vitals budgets: LCP <2.5s, FID <100ms, CLS <0.1).
-5. Feature-Specific Guidelines (Optional; Apply as Needed)
-If a feature is required, implement it exactly as described. Skip if not applicable.
 
-5.1 Web3 Integration (e.g., Solana)
-Implement Supported Wallets: Support Phantom, Solflare, Backpack.
-Implement Authentication Flow: Build connect → sign message → backend verification.
-Implement Backend Integration: Use Supabase Edge Functions for verification.
-Implement Error Management: Create comprehensive error states with clear user messaging.
-Implement Mobile Support: Use Expo-compatible adapters (expo-web3).
 5.2 Backend Integration (e.g., Supabase)
-Implement Authentication: Use Edge Functions for custom authentication logic.
+Implement Authentication: Use Edge Functions for custom authentication logic and Sensitive data such API Calls & Private API Keys.
 Implement Database: Add proper indexing and constraints.
 Implement Real-time Features: Use subscriptions for live data updates (useful for AI SaaS real-time updates).
 Implement Security: Enforce Row-Level Security (RLS).
@@ -218,4 +210,4 @@ Always mitigate risks. Implement these for robust apps.
 
 Implement Monitoring Thresholds: Alert if error rate >5%, load time >4s, or downtime >5min.
 Implement Disaster Recovery: Create auto-backups (e.g., Supabase DB every 24h); add failover to secondary endpoints; ensure restore from backups within 1h; build incident response plan for critical failures (e.g., wallet RPC outages).
-Note: Always treat these guidelines as living documents—review quarterly and update via override process. For startups, skip optional sections (e.g., 5.1 if no Web3) to maintain agility. Use for any niche, from AI SaaS to e-commerce, ensuring web (Vite) and mobile (Expo) excellence.
+Note: Always treat these guidelines as living documentse
