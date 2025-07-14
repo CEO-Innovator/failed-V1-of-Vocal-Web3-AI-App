@@ -24,7 +24,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
             Authenticating...
           </div>
           <div className="text-text-primary/80 text-sm font-montserrat mt-2">
-            Verifying your voice-first Web3 access
+            Verifying your access
           </div>
         </div>
       </div>
@@ -44,19 +44,19 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
             {error}
           </p>
           <button
-            onClick={() => window.location.href = '/auth/wallet'}
+            onClick={() => window.location.href = '/'}
             className="bg-black text-text-primary px-6 py-3 rounded-lg font-montserrat font-500 hover:bg-gray-800 transition-colors touch-target"
           >
-            Try Again
+            Go Home
           </button>
         </div>
       </div>
     );
   }
 
-  // Redirect to authentication if not authenticated
+  // Redirect to home if not authenticated
   if (!user) {
-    return <Navigate to="/auth/wallet" state={{ from: location }} replace />;
+    return <Navigate to="/" state={{ from: location }} replace />;
   }
 
   // Render protected content

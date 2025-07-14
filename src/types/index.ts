@@ -4,7 +4,6 @@ export interface User {
   id: string;
   email?: string;
   phone_number?: string;
-  solana_public_key?: string;
   phone_claimed_at?: string;
   phone_expires_at?: string;
   created_at: string;
@@ -36,7 +35,6 @@ export interface AuthContextType {
   loading: boolean;
   error: string | null;
   success: string | null;
-  authenticateWithSolanaWallet: (publicKey: string, message: string, signature: number[]) => Promise<void>;
   signOut: () => Promise<void>;
   signupCount: number;
   isWaitlist: boolean;

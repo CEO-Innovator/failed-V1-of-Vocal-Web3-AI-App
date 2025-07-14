@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { useWallet } from '@solana/wallet-adapter-react';
 import { supabase } from '../services/supabase';
-import { User, AuthContextType, PhoneNumber, AppError } from '../types';
+import { User, AuthContextType, PhoneNumber } from '../types';
 import { PhoneService } from '../services/phoneService';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -23,8 +22,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [signupCount, setSignupCount] = useState(0);
   const [isWaitlist, setIsWaitlist] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState<PhoneNumber | null>(null);
-  
-  const { disconnect } = useWallet();
 
   /**
    * Load user's phone number data from Supabase
@@ -55,88 +52,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   /**
-   * Enhanced Solana wallet authentication with robust error handling
-   * Follows prompt requirements for Web3 integration
-   */
-  const authenticateWithSolanaWallet = useCallback(async (
-    publicKey: string, 
-    message: string, 
-    signature: number[]
-  ) => {
-    setLoading(true);
-    setError(null);
-    setSuccess(null);
-
-    try {
-      // Validate inputs
-      if (!publicKey || !message || !signature || signature.length === 0) {
-        throw new Error('Invalid authentication parameters');
-      }
-
-      setSuccess('Verifying signature...');
-
-      // Call Supabase Edge Function for authentication
-      const { data, error: functionError } = await supabase.functions.invoke('solana-auth', {
-        body: {
-          publicKey,
-          message,
-          signature
-        }
-      });
-      
-      if (functionError) {
-        console.error('Supabase function error:', functionError);
-        throw new Error(functionError.message || 'Authentication service failed');
-      }
-      
-      if (!data || !data.session) {
-        throw new Error('No session data received from authentication service');
-      }
-
-      setSuccess('Authentication successful, setting up session...');
-
-      // Set the session in Supabase client
-      const { error: sessionError } = await supabase.auth.setSession(data.session);
-      if (sessionError) {
-        console.error('Session error:', sessionError);
-        throw new Error(sessionError.message || 'Failed to establish session');
-      }
-
-      // Update signup count for beta tracking
-      const currentSignups = parseInt(localStorage.getItem('signupCount') || '0');
-      if (!user) {
-        const newCount = currentSignups + 1;
-        localStorage.setItem('signupCount', newCount.toString());
-        setSignupCount(newCount);
-        setIsWaitlist(newCount >= 10);
-      }
-
-      setSuccess('Welcome to Vocal Web3! Redirecting...');
-
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Authentication failed';
-      console.error('Authentication error:', err);
-      setError(errorMessage);
-      throw err; // Re-throw for component handling
-    } finally {
-      setLoading(false);
-    }
-  }, [user]);
-
-  /**
    * Enhanced sign out with proper cleanup
    * Ensures all states are properly reset
    */
   const signOut = useCallback(async () => {
     try {
-      // Disconnect wallet first
-      try {
-        await disconnect();
-      } catch (walletError) {
-        console.error('Error disconnecting wallet:', walletError);
-        // Continue with sign out even if wallet disconnect fails
-      }
-      
       // Sign out from Supabase
       const { error } = await supabase.auth.signOut();
       if (error) {
@@ -155,7 +75,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setError(errorMessage);
       throw err;
     }
-  }, [disconnect]);
+  }, []);
 
   /**
    * Initialize authentication state and listen for changes
@@ -232,7 +152,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     loading,
     error,
     success,
-    authenticateWithSolanaWallet,
     signOut,
     signupCount,
     isWaitlist,

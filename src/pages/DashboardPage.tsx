@@ -62,7 +62,7 @@ export const DashboardPage: React.FC = () => {
     if (user) {
       loadPhoneNumber();
     }
-  }, [user]);
+  }, [user, loadPhoneNumber]);
 
   return (
     <div className="px-8 py-12 font-montserrat">

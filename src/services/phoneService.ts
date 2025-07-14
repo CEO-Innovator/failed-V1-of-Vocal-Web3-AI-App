@@ -1,5 +1,5 @@
 import { supabase } from './supabase';
-import { PhoneNumber, PhoneClaimHistory, PhoneServiceResponse, ApiResponse } from '../types';
+import { PhoneNumber, PhoneClaimHistory, PhoneServiceResponse } from '../types';
 
 /**
  * Enhanced PhoneService with comprehensive error handling and logging
@@ -89,7 +89,7 @@ export class PhoneService {
       const phoneNumber = this.generateUSPhoneNumber();
       
       // Insert phone number into database
-      const { data: insertResult, error: insertError } = await supabase
+      const { error: insertError } = await supabase
         .from('phone_numbers')
         .insert({
           phone_number: phoneNumber,

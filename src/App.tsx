@@ -4,7 +4,6 @@ import { AuthProvider } from './contexts/AuthContext';
 import { Layout } from './components/shared/Layout';
 import { ProtectedRoute } from './components/shared/ProtectedRoute';
 import { HomePage } from './pages/HomePage';
-import { WalletAuthPage } from './pages/auth/WalletAuthPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { FeaturesPage } from './pages/FeaturesPage';
 import { SolutionsPage } from './pages/SolutionsPage';
@@ -16,9 +15,6 @@ function App() {
     <AuthProvider>
       <Router>
         <Routes>
-          {/* Auth routes without layout */}
-          <Route path="/auth/wallet" element={<WalletAuthPage />} />
-          
           {/* Main app routes with layout */}
           <Route path="/*" element={
             <Layout>

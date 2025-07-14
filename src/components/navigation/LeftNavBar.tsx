@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   Home, 
-  Settings, 
   User, 
   CreditCard, 
   HelpCircle, 
@@ -214,7 +213,7 @@ export const LeftNavBar: React.FC = () => {
           {!user && (
             <div className="border-t border-white/20 pt-6">
               <Link
-                to="/auth/wallet"
+                to="/"
                 className="flex items-center justify-center space-x-2 bg-black text-text-primary px-4 py-3 rounded-lg font-montserrat font-500 hover:bg-gray-800 transition-colors touch-target"
               >
                 <User size={20} />
@@ -223,7 +222,7 @@ export const LeftNavBar: React.FC = () => {
                   animate={{ opacity: isCollapsed ? 0 : 1 }}
                   transition={{ duration: 0.2 }}
                 >
-                  Access Beta
+                  Get Started
                 </motion.span>
               </Link>
             </div>
