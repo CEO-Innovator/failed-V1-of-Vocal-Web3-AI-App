@@ -115,6 +115,27 @@
   }
 }
 
+/* Smooth scrolling and anti-flicker */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide scrollbar while keeping scrollable */
+body::-webkit-scrollbar {
+  display: none;
+}
+body {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Anti-flicker for scrolling elements */
+.scroll-container {
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
 /* Accessibility improvements */
 @media (prefers-reduced-motion: reduce) {
   * {

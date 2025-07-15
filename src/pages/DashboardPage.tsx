@@ -72,10 +72,10 @@ export const DashboardPage: React.FC = () => {
         transition={{ duration: 0.8 }}
       >
         <div className="mb-8">
-          <h1 className="text-4xl font-montserrat font-600 text-vocal-white mb-2">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-montserrat font-600 text-vocal-white mb-2">
             Welcome to Your Voice-First Web3 Dashboard
           </h1>
-          <p className="text-vocal-white/80 font-montserrat">
+          <p className="text-vocal-white/80 font-montserrat text-base sm:text-lg overflow-hidden">
             Monitor your voice-activated cryptocurrency requests and manage your dedicated phone number.
           </p>
         </div>
@@ -88,21 +88,21 @@ export const DashboardPage: React.FC = () => {
           className="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20 mb-8"
         >
           <div className="flex items-center mb-6">
-            <PhoneCall className="w-6 h-6 text-white mr-3" />
-            <h2 className="text-2xl font-montserrat font-600 text-vocal-white">
+            <PhoneCall className="w-4 h-4 sm:w-6 sm:h-6 text-white mr-3" />
+            <h2 className="text-xl sm:text-2xl font-montserrat font-600 text-vocal-white">
               Your Voice-First Phone Number
             </h2>
           </div>
 
           {phoneError && (
             <div className="bg-vocal-warning/20 border border-vocal-warning/50 rounded-lg p-4 mb-4">
-              <p className="text-vocal-warning font-montserrat text-sm">{phoneError}</p>
+              <p className="text-vocal-warning font-montserrat text-xs sm:text-sm overflow-hidden">{phoneError}</p>
             </div>
           )}
 
           {phoneSuccess && (
             <div className="bg-green-500/20 border border-green-500/50 rounded-lg p-4 mb-4">
-              <p className="text-green-200 font-montserrat text-sm">{phoneSuccess}</p>
+              <p className="text-green-200 font-montserrat text-xs sm:text-sm overflow-hidden">{phoneSuccess}</p>
             </div>
           )}
 
@@ -110,14 +110,14 @@ export const DashboardPage: React.FC = () => {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-vocal-white font-montserrat text-lg font-600">
+                  <p className="text-vocal-white font-montserrat text-base sm:text-lg font-600">
                     {phoneNumber.phone_number}
                   </p>
-                  <p className="text-vocal-white/80 font-montserrat text-sm">
+                  <p className="text-vocal-white/80 font-montserrat text-xs sm:text-sm overflow-hidden">
                     Claimed: {new Date(phoneNumber.claimed_at).toLocaleDateString()}
                   </p>
                   {phoneNumber.renewed_at && (
-                    <p className="text-vocal-white/80 font-montserrat text-sm">
+                    <p className="text-vocal-white/80 font-montserrat text-xs sm:text-sm overflow-hidden">
                       Last Renewed: {new Date(phoneNumber.renewed_at).toLocaleDateString()}
                     </p>
                   )}
@@ -138,10 +138,10 @@ export const DashboardPage: React.FC = () => {
               </div>
               
               <div className="bg-vocal-warning/10 border border-vocal-warning/30 rounded-lg p-4">
-                <p className="text-vocal-warning font-montserrat text-sm font-500 mb-2">
+                <p className="text-vocal-warning font-montserrat text-xs sm:text-sm font-500 mb-2 overflow-hidden">
                   How to Use Your Voice-First Number:
                 </p>
-                <ul className="text-vocal-white/80 font-montserrat text-sm space-y-1">
+                <ul className="text-vocal-white/80 font-montserrat text-xs sm:text-sm space-y-1 overflow-hidden">
                   <li>• Call {phoneNumber.phone_number} to access voice commands</li>
                   <li>• Ask for real-time cryptocurrency data</li>
                   <li>• Receive instant email reports</li>
@@ -184,12 +184,12 @@ export const DashboardPage: React.FC = () => {
               className="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300"
             >
               <div className="flex items-center justify-between mb-4">
-                <stat.icon className={`w-8 h-8 ${stat.color}`} />
-                <span className="text-green-400 text-sm font-montserrat font-500">
+                <stat.icon className={`w-6 h-6 sm:w-8 sm:h-8 ${stat.color}`} />
+                <span className="text-green-400 text-xs sm:text-sm font-montserrat font-500 overflow-hidden">
                   {stat.change}
                 </span>
               </div>
-            <h3 className="text-2xl font-montserrat font-600 text-vocal-white mb-1">
+            <h3 className="text-xl sm:text-2xl font-montserrat font-600 text-vocal-white mb-1">
                 {stat.value}
             </h3>
               <p className="text-vocal-white/80 font-montserrat text-sm">{stat.title}</p>

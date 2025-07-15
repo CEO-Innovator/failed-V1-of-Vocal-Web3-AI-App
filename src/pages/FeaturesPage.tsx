@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Mic, Mail, Clock, Users, Zap, Phone } from 'lucide-react';
+import { Helmet } from 'react-helmet';
 
 const currentFeatures = [
   {
@@ -47,16 +48,21 @@ const alphaBetaFeatures = [
 export const FeaturesPage: React.FC = () => {
   return (
     <div className="px-8 py-12">
+      <Helmet>
+        <title>Advanced Voice-First Web3 Features - Vocal AI Crypto Assistant</title>
+        <meta name="description" content="Discover revolutionary voice-activated crypto tools and AI features for easy Web3 management." />
+        <meta name="keywords" content="voice crypto features, AI wallet tools, Web3 voice commands" />
+      </Helmet>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
         className="text-center mb-16"
       >
-        <h1 className="text-4xl font-montserrat font-600 text-white mb-6">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-montserrat font-600 text-white mb-6">
           Vocal Web3 Features | Ultimate Voice-First Platform
         </h1>
-        <p className="text-lg text-white/80 font-montserrat max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg text-white/80 font-montserrat max-w-2xl mx-auto overflow-hidden">
           Advanced voice-command features for ultimate Web3 control with real-time CoinGecko integration.
         </p>
       </motion.div>
@@ -68,7 +74,7 @@ export const FeaturesPage: React.FC = () => {
         transition={{ duration: 0.8, delay: 0.2 }}
         className="mb-16"
       >
-        <h2 className="text-3xl font-montserrat font-600 text-white text-center mb-12">
+        <h2 className="text-xl sm:text-2xl md:text-xl sm:text-2xl md:text-3xl font-montserrat font-600 text-white text-center mb-12">
           Current Beta Features
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
@@ -81,18 +87,18 @@ export const FeaturesPage: React.FC = () => {
               className="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300 group"
             >
               <div className="mb-4">
-                <feature.icon className="w-10 h-10 text-white mb-3 group-hover:scale-110 transition-transform duration-300" />
-                <h3 className="text-lg font-montserrat font-600 text-white mb-2">
+                <feature.icon className="w-8 h-8 sm:w-10 sm:h-10 text-white mb-3 group-hover:scale-110 transition-transform duration-300" />
+                <h3 className="text-base sm:text-base sm:text-lg font-montserrat font-600 text-white mb-2">
                   {feature.title}
                 </h3>
-                <p className="text-white/80 font-montserrat text-sm mb-3">
+                <p className="text-white/80 font-montserrat text-xs sm:text-sm mb-3 overflow-hidden">
                   {feature.description}
                 </p>
               </div>
               
               <ul className="space-y-2">
                 {feature.benefits.map((benefit, benefitIndex) => (
-                  <li key={benefitIndex} className="flex items-center text-white/70 font-montserrat text-sm">
+                  <li key={benefitIndex} className="flex items-center text-white/70 font-montserrat text-xs sm:text-sm">
                     <div className="w-2 h-2 bg-white rounded-full mr-3 flex-shrink-0" />
                     {benefit}
                   </li>
@@ -123,18 +129,18 @@ export const FeaturesPage: React.FC = () => {
               className="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300 group"
             >
               <div className="mb-4">
-                <feature.icon className="w-10 h-10 text-white mb-3 group-hover:scale-110 transition-transform duration-300" />
+                <feature.icon className="w-8 h-8 sm:w-10 sm:h-10 text-white mb-3 group-hover:scale-110 transition-transform duration-300" />
                 <h3 className="text-lg font-montserrat font-600 text-white mb-2">
                   {feature.title}
                 </h3>
-                <p className="text-white/80 font-montserrat text-sm mb-3">
+                <p className="text-white/80 font-montserrat text-xs sm:text-sm mb-3 overflow-hidden">
                   {feature.description}
                 </p>
               </div>
               
               <ul className="space-y-2">
                 {feature.benefits.map((benefit, benefitIndex) => (
-                  <li key={benefitIndex} className="flex items-center text-white/70 font-montserrat text-sm">
+                  <li key={benefitIndex} className="flex items-center text-white/70 font-montserrat text-xs sm:text-sm">
                     <div className="w-2 h-2 bg-white rounded-full mr-3 flex-shrink-0" />
                     {benefit}
                   </li>
@@ -151,10 +157,10 @@ export const FeaturesPage: React.FC = () => {
         transition={{ duration: 0.8, delay: 0.6 }}
         className="text-center bg-[#FFEB3B]/10 backdrop-blur-sm p-8 rounded-xl border border-[#FFEB3B]/30"
       >
-        <h2 className="text-3xl font-montserrat font-600 text-[#FFEB3B] mb-6">
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-montserrat font-600 text-[#FFEB3B] mb-6">
           Ready for Voice-First Web3?
         </h2>
-        <p className="text-white/80 font-montserrat mb-8">
+        <p className="text-white/80 font-montserrat mb-8 text-base sm:text-lg overflow-hidden">
           Join the ultimate voice-first Web3 revolution with exclusive access to advanced features.
         </p>
         <button className="bg-black text-white px-8 py-4 rounded-lg font-montserrat font-500 text-lg hover:bg-gray-800 transition-all duration-200 transform hover:scale-105">

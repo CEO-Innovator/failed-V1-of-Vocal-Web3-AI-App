@@ -7,7 +7,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { FeaturesPage } from './pages/FeaturesPage';
 import { SolutionsPage } from './pages/SolutionsPage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
-import { PricingPage } from './pages/PricingPage';
+
 
 function App() {
   return (
@@ -22,7 +22,7 @@ function App() {
                 <Route path="/features" element={<FeaturesPage />} />
                 <Route path="/solutions" element={<SolutionsPage />} />
                 <Route path="/how-it-works" element={<HowItWorksPage />} />
-                <Route path="/pricing" element={<PricingPage />} />
+                
                 <Route path="/dashboard" element={
                   <ProtectedRoute>
                     <DashboardPage />

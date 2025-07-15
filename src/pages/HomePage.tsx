@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Play, Mic, Mail, Phone, Clock, Users, Zap } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { Helmet } from 'react-helmet';
 
 export const HomePage: React.FC = () => {
   const { signupCount, isWaitlist } = useAuth();
@@ -10,6 +11,11 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="px-8 py-12 font-montserrat">
+      <Helmet>
+        <title>Best Voice-First Web3 App - Vocal AI Crypto Assistant</title>
+        <meta name="description" content="Easy voice-activated crypto data and wallet management. Free beta access to revolutionary AI voice assistant for Web3." />
+        <meta name="keywords" content="voice crypto app, AI wallet assistant, easy Web3 tools" />
+      </Helmet>
       {/* Hero Section */}
       <motion.section
         initial={{ opacity: 0, y: 20 }}
@@ -17,13 +23,13 @@ export const HomePage: React.FC = () => {
         transition={{ duration: 0.8 }}
         className="text-center mb-20"
       >
-        <h1 className="text-5xl font-montserrat font-600 text-vocal-white mb-6 leading-tight">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-montserrat font-600 text-vocal-white mb-6 leading-tight">
           Ultimate Voice-First Web3
         </h1>
-        <h2 className="text-2xl font-montserrat font-500 text-vocal-white mb-6">
+        <h2 className="text-xl sm:text-2xl font-montserrat font-500 text-vocal-white mb-6">
           Revolutionary FREE Beta
         </h2>
-        <p className="text-lg text-vocal-white/90 mb-8 max-w-3xl mx-auto font-montserrat">
+        <p className="text-base sm:text-lg text-vocal-white/90 mb-8 max-w-3xl mx-auto font-montserrat overflow-hidden">
           Voice-activated crypto data through human-like AI.
         </p>
         
@@ -32,7 +38,7 @@ export const HomePage: React.FC = () => {
           <div className="bg-black/20 rounded-2xl p-6 backdrop-blur-sm border border-white/10">
             <div className="aspect-video bg-vocal-section rounded-xl flex items-center justify-center relative overflow-hidden">
               <div className="flex items-center space-x-4">
-                <Mic className="text-vocal-white w-16 h-16 opacity-80" />
+                <Mic className="text-vocal-white w-12 h-12 sm:w-16 sm:h-16 opacity-80" />
                 <Play className="text-vocal-white w-16 h-16 opacity-80" />
               </div>
               <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/10" />
@@ -63,7 +69,7 @@ export const HomePage: React.FC = () => {
         transition={{ duration: 0.8, delay: 0.2 }}
         className="mb-20"
       >
-        <h2 className="text-3xl font-montserrat font-600 text-vocal-white text-center mb-12">
+        <h2 className="text-2xl sm:text-2xl sm:text-3xl font-montserrat font-600 text-vocal-white text-center mb-12">
           Voice-Command Features
         </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -80,9 +86,9 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
               className="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300"
             >
-              <feature.icon className="w-10 h-10 text-vocal-white mb-4" />
-              <h3 className="text-lg font-montserrat font-600 text-vocal-white mb-2">{feature.title}</h3>
-              <p className="text-vocal-white/80 font-montserrat text-sm">{feature.desc}</p>
+              <feature.icon className="w-8 h-8 sm:w-10 sm:h-10 text-vocal-white mb-4" />
+              <h3 className="text-base sm:text-base sm:text-lg font-montserrat font-600 text-vocal-white mb-2">{feature.title}</h3>
+              <p className="text-vocal-white/80 font-montserrat text-xs sm:text-sm">{feature.desc}</p>
             </motion.div>
           ))}
         </div>
@@ -111,9 +117,9 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
               className="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300"
             >
-              <feature.icon className="w-10 h-10 text-vocal-white mb-4" />
+              <feature.icon className="w-8 h-8 sm:w-10 sm:h-10 text-vocal-white mb-4" />
               <h3 className="text-lg font-montserrat font-600 text-vocal-white mb-2">{feature.title}</h3>
-              <p className="text-vocal-white/80 font-montserrat text-sm">{feature.desc}</p>
+              <p className="text-vocal-white/80 font-montserrat text-xs sm:text-sm">{feature.desc}</p>
             </motion.div>
           ))}
         </div>
@@ -126,18 +132,18 @@ export const HomePage: React.FC = () => {
         transition={{ duration: 0.8, delay: 0.6 }}
         className="text-center bg-vocal-warning/10 backdrop-blur-sm p-8 rounded-xl border border-vocal-warning/30"
       >
-        <h2 className="text-3xl font-montserrat font-600 text-vocal-warning mb-6">
+        <h2 className="text-2xl sm:text-3xl font-montserrat font-600 text-vocal-warning mb-6">
           {isWaitlist ? 'Join Waitlist' : 'Limited Beta'}
         </h2>
-        <p className="text-lg text-vocal-white/90 font-montserrat mb-8">
+        <p className="text-base sm:text-lg text-vocal-white/90 font-montserrat mb-8">
           {isWaitlist 
             ? 'Beta full. Join waitlist for Alpha.'
             : `${remainingSpots} spots remaining.`
           }
         </p>
-        <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-8">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-8 flex-wrap">
           <div className="flex items-center text-vocal-white/80 font-montserrat">
-            <Mail className="w-5 h-5 mr-2" />
+            <Mail className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
             giulianoaibot@gmail.com
           </div>
           <div className="flex items-center text-vocal-white/80 font-montserrat">

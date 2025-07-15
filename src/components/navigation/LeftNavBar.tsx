@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { 
   Home, 
   User, 
-  CreditCard, 
+  
   HelpCircle, 
   Menu, 
   X, 
@@ -20,7 +20,7 @@ const navigationItems = [
   { id: 'features', label: 'Features', path: '/features', icon: Zap, requiresAuth: false },
   { id: 'solutions', label: 'Solutions', path: '/solutions', icon: Lightbulb, requiresAuth: false },
   { id: 'how-it-works', label: 'How It Works', path: '/how-it-works', icon: HelpCircle, requiresAuth: false },
-  { id: 'pricing', label: 'Pricing', path: '/pricing', icon: CreditCard, requiresAuth: false },
+  
   { id: 'dashboard', label: 'Dashboard', path: '/dashboard', icon: BarChart3, requiresAuth: true },
   { id: 'profile', label: 'Profile', path: '/profile', icon: User, requiresAuth: true },
 ];
