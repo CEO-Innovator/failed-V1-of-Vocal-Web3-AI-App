@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Play, Mic, Mail, Phone, Clock, Users, Zap } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
-import { Helmet } from 'react-helmet';
 
 export const HomePage: React.FC = () => {
   const { signupCount, isWaitlist } = useAuth();
@@ -11,11 +10,9 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="px-8 py-12 font-montserrat">
-      <Helmet>
-        <title>Best Voice-First Web3 App - Vocal AI Crypto Assistant</title>
+      <title>Best Voice-First Web3 App - Vocal AI Crypto Assistant</title>
         <meta name="description" content="Easy voice-activated crypto data and wallet management. Free beta access to revolutionary AI voice assistant for Web3." />
         <meta name="keywords" content="voice crypto app, AI wallet assistant, easy Web3 tools" />
-      </Helmet>
       {/* Hero Section */}
       <motion.section
         initial={{ opacity: 0, y: 20 }}

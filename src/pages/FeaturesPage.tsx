@@ -1,8 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Mic, Mail, Clock, Users, Zap, Phone } from 'lucide-react';
-import { Helmet } from 'react-helmet';
-
 const currentFeatures = [
   {
     icon: Mic,
@@ -48,11 +46,9 @@ const alphaBetaFeatures = [
 export const FeaturesPage: React.FC = () => {
   return (
     <div className="px-8 py-12">
-      <Helmet>
-        <title>Advanced Voice-First Web3 Features - Vocal AI Crypto Assistant</title>
+      <title>Advanced Voice-First Web3 Features - Vocal AI Crypto Assistant</title>
         <meta name="description" content="Discover revolutionary voice-activated crypto tools and AI features for easy Web3 management." />
         <meta name="keywords" content="voice crypto features, AI wallet tools, Web3 voice commands" />
-      </Helmet>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Phone, Mic, Mail, Users } from 'lucide-react';
-import { Helmet } from 'react-helmet';
 
 const steps = [
   {
@@ -53,11 +52,9 @@ const steps = [
 export const HowItWorksPage: React.FC = () => {
   return (
     <div className="px-8 py-12">
-      <Helmet>
-        <title>How Voice-First Web3 Works - Vocal AI Crypto Guide</title>
+      <title>How Voice-First Web3 Works - Vocal AI Crypto Guide</title>
         <meta name="description" content="Step-by-step guide to using easy voice-activated crypto tools and AI assistant." />
         <meta name="keywords" content="how voice crypto app works, AI wallet guide, Web3 voice tutorial" />
-      </Helmet>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
