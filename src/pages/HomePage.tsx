@@ -2,11 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Play, Mic, Mail, Phone, Clock, Users, Zap } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
 
 export const HomePage: React.FC = () => {
-  const { signupCount, isWaitlist } = useAuth();
-  const remainingSpots = Math.max(0, 10 - signupCount);
+  const signupCount = 0; // Hardcoded for no auth
+  const isWaitlist = false; // Hardcoded for direct access
+  const remainingSpots = 10;
 
   return (
     <div className="px-8 py-12 font-montserrat">
@@ -52,7 +52,7 @@ export const HomePage: React.FC = () => {
         </div>
 
         <Link
-          to="/auth/wallet"
+          to="/dashboard"
           className="inline-block bg-vocal-black text-vocal-white px-8 py-4 rounded-lg font-montserrat font-500 text-lg hover:bg-gray-800 transition-all duration-200 transform hover:scale-105 shadow-lg"
         >
           {isWaitlist ? 'Join Waitlist' : 'Access FREE Beta'}
