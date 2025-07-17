@@ -18,6 +18,15 @@
   --success: #10B981;
   --warning: #F59E0B;
   --error: #EF4444;
+  --processing: #8B5CF6;
+  --completion: #06D6A0;
+}
+
+/* Ensure consistent background across all pages */
+body {
+  background: linear-gradient(135deg, #2245C1 0%, #4A4A4A 100%);
+  min-height: 100vh;
+  color: #FFFFFF;
 }
 
 /* Utility classes for consistent design system */
@@ -51,6 +60,20 @@
 
 .bg-success {
   background-color: var(--success);
+}
+
+/* Additional vocal theme utilities */
+.text-vocal-white {
+  color: #FFFFFF;
+}
+
+.bg-vocal-primary {
+  background-color: #2245C1;
+}
+
+.bg-vocal-section {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
 }
 
 /* Modern futuristic gradient backgrounds */
@@ -119,6 +142,8 @@
 html {
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+  background: linear-gradient(135deg, #2245C1 0%, #4A4A4A 100%);
+  min-height: 100vh;
 }
 
 /* Hide scrollbar while keeping scrollable */

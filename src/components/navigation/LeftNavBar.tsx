@@ -12,7 +12,7 @@ import {
   LogOut,
   Zap,
   Lightbulb,
-  Phone
+  Mic
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 
@@ -75,7 +75,7 @@ export const LeftNavBar: React.FC = () => {
               transition={{ duration: 0.2 }}
               className="flex items-center space-x-3"
             >
-              <Phone className="w-8 h-8 text-text-primary" />
+              <Mic className="w-8 h-8 text-text-primary" />
               <h1 className="text-text-primary text-2xl font-montserrat font-600">
                 Vocal Web3
               </h1>
@@ -213,7 +213,7 @@ export const LeftNavBar: React.FC = () => {
           {!user && (
             <div className="border-t border-white/20 pt-6">
               <Link
-                to="/"
+                to="/sign-in"
                 className="flex items-center justify-center space-x-2 bg-black text-text-primary px-4 py-3 rounded-lg font-montserrat font-500 hover:bg-gray-800 transition-colors touch-target"
               >
                 <User size={20} />
@@ -222,7 +222,7 @@ export const LeftNavBar: React.FC = () => {
                   animate={{ opacity: isCollapsed ? 0 : 1 }}
                   transition={{ duration: 0.2 }}
                 >
-                  Get Started
+                  Sign In with Web3
                 </motion.span>
               </Link>
             </div>

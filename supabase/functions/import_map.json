@@ -1,0 +1,7 @@
+{
+  "imports": {
+    "@std/http": "jsr:@std/http@^0.224.1",
+    "@supabase/supabase-js": "jsr:@supabase/supabase-js@^2",
+    "@supabase/functions-js/edge-runtime.d.ts": "jsr:@supabase/functions-js/edge-runtime.d.ts"
+  }
+}

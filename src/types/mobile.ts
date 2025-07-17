@@ -6,7 +6,6 @@
 export interface User {
   id: string;
   email: string;
-  phone?: string;
   created_at: string;
   updated_at: string;
 }
@@ -31,12 +30,6 @@ export interface ApiResponse<T = any> {
   data?: T;
   error?: string;
   success: boolean;
-}
-
-export interface PhoneServiceConfig {
-  provider: 'twilio' | 'vonage';
-  apiKey: string;
-  apiSecret: string;
 }
 
 // Platform detection utility type

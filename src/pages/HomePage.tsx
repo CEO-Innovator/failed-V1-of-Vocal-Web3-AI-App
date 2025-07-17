@@ -4,12 +4,12 @@ import { motion } from 'framer-motion';
 import { Play, Mic, Mail, Phone, Clock, Users, Zap } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
-  const signupCount = 0; // Hardcoded for no auth
   const isWaitlist = false; // Hardcoded for direct access
-  const remainingSpots = 10;
+const remainingSpots = 10;
 
   return (
-    <div className="px-8 py-12 font-montserrat">
+    <div className="min-h-screen bg-primary-gradient px-8 py-12 font-montserrat">
+      <div className="max-w-7xl mx-auto">
       <title>Best Voice-First Web3 App - Vocal AI Crypto Assistant</title>
         <meta name="description" content="Easy voice-activated crypto data and wallet management. Free beta access to revolutionary AI voice assistant for Web3." />
         <meta name="keywords" content="voice crypto app, AI wallet assistant, easy Web3 tools" />
@@ -66,7 +66,7 @@ export const HomePage: React.FC = () => {
         transition={{ duration: 0.8, delay: 0.2 }}
         className="mb-20"
       >
-        <h2 className="text-2xl sm:text-2xl sm:text-3xl font-montserrat font-600 text-vocal-white text-center mb-12">
+        <h2 className="text-2xl sm:text-3xl font-montserrat font-600 text-vocal-white text-center mb-12">
           Voice-Command Features
         </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -83,8 +83,8 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
               className="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300"
             >
-              <feature.icon className="w-8 h-8 sm:w-10 sm:h-10 text-vocal-white mb-4" />
-              <h3 className="text-base sm:text-base sm:text-lg font-montserrat font-600 text-vocal-white mb-2">{feature.title}</h3>
+              <feature.icon className="w-8 h-8 text-vocal-white mb-4 sm:w-10 sm:h-10" />
+              <h3 className="text-base sm:text-lg font-montserrat font-600 text-vocal-white mb-2">{feature.title}</h3>
               <p className="text-vocal-white/80 font-montserrat text-xs sm:text-sm">{feature.desc}</p>
             </motion.div>
           ))}
@@ -152,6 +152,7 @@ export const HomePage: React.FC = () => {
           {isWaitlist ? 'Join Waitlist' : 'Reserve Beta'}
         </button>
       </motion.section>
+      </div>
     </div>
   );
 };
