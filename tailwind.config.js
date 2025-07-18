@@ -19,6 +19,7 @@ export default {
         'vocal-primary': '#2245C1',
         'vocal-white': '#FFFFFF',
         'vocal-black': '#000000',
+        'vivid-black': '#000000',
         'vocal-warning': '#F59E0B',
       },
       backgroundImage: {
@@ -42,5 +43,27 @@ export default {
       }
     },
   },
-  plugins: [],
+  plugins: [
+  function ({ addComponents }) {
+    addComponents({
+      '.btn': {
+        backgroundColor: '#000000',
+        color: '#ffffff',
+        padding: '0.75rem 1.5rem',
+        borderRadius: '0.5rem',
+        fontWeight: '500',
+        fontFamily: 'Montserrat, sans-serif',
+        transition: 'background-color 0.2s ease',
+        '&:hover': {
+          backgroundColor: '#1a1a1a',
+        },
+        '&:disabled': {
+          opacity: '0.5',
+          cursor: 'not-allowed',
+        },
+        minHeight: '44px',
+      },
+    });
+  },
+],
 };

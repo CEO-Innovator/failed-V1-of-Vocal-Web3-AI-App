@@ -6,8 +6,8 @@ interface MobileButtonProps {
   onPress: () => void;
   variant?: 'primary' | 'secondary' | 'success' | 'warning' | 'error';
   disabled?: boolean;
-  style?: ViewStyle;
-  textStyle?: TextStyle;
+  style?: ViewStyle | ViewStyle[];
+  textStyle?: TextStyle | TextStyle[];
 }
 
 /**
@@ -22,8 +22,8 @@ export const MobileButton: React.FC<MobileButtonProps> = ({
   style,
   textStyle,
 }) => {
-  const getButtonStyle = () => {
-    const baseStyle = [styles.button];
+  const getButtonStyle = (): (ViewStyle | ViewStyle[])[] => {
+    const baseStyle: (ViewStyle | ViewStyle[])[] = [styles.button];
     
     switch (variant) {
       case 'primary':
@@ -54,8 +54,8 @@ export const MobileButton: React.FC<MobileButtonProps> = ({
     return baseStyle;
   };
 
-  const getTextStyle = () => {
-    const baseStyle = [styles.buttonText];
+  const getTextStyle = (): (TextStyle | TextStyle[])[] => {
+    const baseStyle: (TextStyle | TextStyle[])[] = [styles.buttonText];
     
     switch (variant) {
       case 'secondary':
@@ -92,35 +92,35 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 8,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: 'center' as const,
+    alignItems: 'center' as const,
   },
   primaryButton: {
-    backgroundColor: '#4F46E5', // --accent-primary
+    backgroundColor: '#000000', // Vivid black background
   },
   secondaryButton: {
-    backgroundColor: 'transparent',
+    backgroundColor: '#000000',
     borderWidth: 1,
     borderColor: '#FFFFFF',
   },
   successButton: {
-    backgroundColor: '#10B981', // --success
+    backgroundColor: '#000000',
   },
   warningButton: {
-    backgroundColor: '#F59E0B', // --warning
+    backgroundColor: '#000000',
   },
   errorButton: {
-    backgroundColor: '#EF4444', // --error
+    backgroundColor: '#000000',
   },
   disabledButton: {
-    backgroundColor: '#6B7280',
+    backgroundColor: '#1A1A1A',
     opacity: 0.6,
   },
   buttonText: {
-    color: '#FFFFFF', // --text-primary
+    color: '#FFFFFF',
     fontSize: 16,
-    fontWeight: '600',
-    textAlign: 'center',
+    fontWeight: '600' as const,
+    textAlign: 'center' as const,
   },
   secondaryButtonText: {
     color: '#FFFFFF',

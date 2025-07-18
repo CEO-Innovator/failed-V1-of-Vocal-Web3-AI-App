@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
+import { Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native';
 
 interface MobileNavProps {
@@ -52,7 +52,7 @@ export const MobileNavigation: React.FC<MobileNavProps> = ({ currentRoute, onNav
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#2245C1', // --primary-bg
+    backgroundColor: '#000000', // Vivid black
     paddingVertical: 8,
   },
   scrollContent: {
@@ -63,20 +63,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderRadius: 8,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    minHeight: 44, // Touch target requirement
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: '#000000',
+    minHeight: 44,
+    justifyContent: 'center' as const,
+    alignItems: 'center' as const,
   },
   activeNavItem: {
-    backgroundColor: '#4F46E5', // --accent-primary
+    backgroundColor: '#1A1A1A',
   },
   navText: {
-    color: '#FFFFFF', // --text-primary
+    color: '#FFFFFF',
     fontSize: 14,
-    fontWeight: '500',
+    fontWeight: '500' as const,
   },
   activeNavText: {
-    fontWeight: '600',
+    fontWeight: '600' as const,
   },
 });

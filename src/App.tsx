@@ -1,39 +1,38 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Layout } from './components/shared/Layout';
-import { HomePage } from './pages/HomePage';
-import { DashboardPage } from './pages/DashboardPage';
-import { FeaturesPage } from './pages/FeaturesPage';
-import { SolutionsPage } from './pages/SolutionsPage';
-import { HowItWorksPage } from './pages/HowItWorksPage';
-import { SignInPage } from './pages/auth/SignInPage';
-import { AuthProvider } from './contexts/AuthContext';
+import { Suspense, lazy, useEffect } from 'react';
+import { initializeGSAP } from './utils/gsap-config';
+import './styles/horizontal-scroll.css';
+
+const HomePage = lazy(() => import('./pages/HomePage').then(module => ({ default: module.HomePage })));
+const DashboardPage = lazy(() => import('./pages/DashboardPage').then(module => ({ default: module.DashboardPage })));
+const FeaturesPage = lazy(() => import('./pages/FeaturesPage').then(module => ({ default: module.FeaturesPage })));
+const SolutionsPage = lazy(() => import('./pages/SolutionsPage').then(module => ({ default: module.SolutionsPage })));
+const HowItWorksPage = lazy(() => import('./pages/HowItWorksPage').then(module => ({ default: module.HowItWorksPage })));
 
 function App() {
+  // Initialize GSAP plugins on app startup
+  useEffect(() => {
+    initializeGSAP();
+  }, []);
+
   return (
-    <AuthProvider>
-      <Router>
-        <Routes>
-          {/* Standalone auth routes */}
-          <Route path="/sign-in" element={<SignInPage />} />
-          
-          {/* Main app routes with layout */}
-          <Route path="/*" element={
-            <Layout>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/features" element={<FeaturesPage />} />
-                <Route path="/solutions" element={<SolutionsPage />} />
-                <Route path="/how-it-works" element={<HowItWorksPage />} />
-                
-                <Route path="/dashboard" element={
-                    <DashboardPage />
-                } />
-              </Routes>
-            </Layout>
-          } />
-        </Routes>
-      </Router>
-    </AuthProvider>
+    <Router>
+      <Routes>
+        {/* All routes with layout - no authentication required */}
+        <Route path="/*" element={
+          <Layout>
+            <Routes>
+              <Route path="/" element={<Suspense fallback={<div>Loading...</div>}><HomePage /></Suspense>} />
+              <Route path="/features" element={<Suspense fallback={<div>Loading...</div>}><FeaturesPage /></Suspense>} />
+              <Route path="/solutions" element={<Suspense fallback={<div>Loading...</div>}><SolutionsPage /></Suspense>} />
+              <Route path="/how-it-works" element={<Suspense fallback={<div>Loading...</div>}><HowItWorksPage /></Suspense>} />
+              <Route path="/dashboard" element={<Suspense fallback={<div>Loading...</div>}><DashboardPage /></Suspense>} />
+            </Routes>
+          </Layout>
+        } />
+      </Routes>
+    </Router>
   );
 }
 

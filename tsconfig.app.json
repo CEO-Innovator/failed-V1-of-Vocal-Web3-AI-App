@@ -21,6 +21,9 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
+  "files": [
+    "node_modules/gsap/types/index.d.ts"
+  ],
   "include": ["src"],
   "exclude": ["supabase/**", "node_modules", "dist"]
 }

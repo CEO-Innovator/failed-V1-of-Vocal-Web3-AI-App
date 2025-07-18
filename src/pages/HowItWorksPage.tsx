@@ -1,6 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Phone, Mic, Mail, Users } from 'lucide-react';
+import { CheckCircle, ArrowRight, Mic, Users, Zap, Phone, Mail } from 'lucide-react';
 
 const steps = [
   {
@@ -55,27 +54,19 @@ export const HowItWorksPage: React.FC = () => {
       <title>How Voice-First Web3 Works - Vocal AI Crypto Guide</title>
         <meta name="description" content="Step-by-step guide to using easy voice-activated crypto tools and AI assistant." />
         <meta name="keywords" content="how voice crypto app works, AI wallet guide, Web3 voice tutorial" />
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="text-center mb-16"
-      >
+      <div className="text-center mb-16">
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-montserrat font-600 text-white mb-6">
           How Vocal Web3 Works | Ultimate Voice-First Experience
         </h1>
         <p className="text-base sm:text-lg text-white/80 font-montserrat max-w-2xl mx-auto overflow-hidden">
           Simple 4-step process to access advanced voice-activated cryptocurrency data.
         </p>
-      </motion.div>
+      </div>
 
       <div className="max-w-4xl mx-auto">
         {steps.map((step, index) => (
-          <motion.div
+          <div
             key={index}
-            initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: index * 0.2 }}
             className="flex items-center mb-12 last:mb-0"
           >
             <div className={`flex-1 ${index % 2 === 0 ? 'pr-8' : 'pl-8 order-2'}`}>
@@ -114,16 +105,11 @@ export const HowItWorksPage: React.FC = () => {
             </div>
             
             {index % 2 !== 0 && <div className="flex-1" />}
-          </motion.div>
+          </div>
         ))}
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.8 }}
-        className="text-center mt-16 bg-[#FFEB3B]/10 backdrop-blur-sm p-8 rounded-xl border border-[#FFEB3B]/30"
-      >
+      <div className="text-center mt-16 bg-[#FFEB3B]/10 backdrop-blur-sm p-8 rounded-xl border border-[#FFEB3B]/30">
         <h2 className="text-xl sm:text-2xl md:text-3xl font-montserrat font-600 text-[#FFEB3B] mb-6">
           Ready for Voice-First Web3?
         </h2>
@@ -140,10 +126,10 @@ export const HowItWorksPage: React.FC = () => {
             +447437704827
           </div>
         </div>
-        <button className="bg-black text-white px-8 py-4 rounded-lg font-montserrat font-500 text-base sm:text-lg hover:bg-gray-800 transition-all duration-200 transform hover:scale-105">
+        <button className="bg-black text-white px-8 py-4 rounded-lg font-montserrat font-500 text-lg hover:bg-gray-800 transition-all duration-200 transform hover:scale-105">
           Experience Revolutionary Beta
         </button>
-      </motion.div>
+      </div>
     </div>
   );
 };
