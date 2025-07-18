@@ -1,0 +1,226 @@
+name: 💻 Developer Experience
+description: Report issues or suggest improvements for development tools and workflow
+title: "[DX]: "
+labels: ["developer-experience", "triage"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the developer experience! Better tooling and workflow make development more efficient and enjoyable.
+
+  - type: dropdown
+    id: dx_category
+    attributes:
+      label: Developer Experience Category
+      description: What area of developer experience does this relate to?
+      options:
+        - Build Tools (Vite, Expo)
+        - Development Server
+        - Testing (Vitest, Testing Library)
+        - Linting/Code Quality (ESLint)
+        - TypeScript Configuration
+        - Package Management
+        - Environment Setup
+        - Hot Reload/HMR
+        - Debugging Tools
+        - CI/CD Pipeline
+        - Documentation/Guides
+        - IDE/Editor Experience
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue Type
+      description: What kind of developer experience issue is this?
+      options:
+        - Bug in development tools
+        - Slow build/compilation
+        - Configuration issue
+        - Missing tooling
+        - Workflow improvement
+        - Setup complexity
+        - Error messages unclear
+        - Development environment inconsistency
+        - Suggestion for new tool/feature
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform_affected
+    attributes:
+      label: Platform Affected
+      description: Which development platform is affected?
+      options:
+        - Web development (Vite)
+        - Mobile development (Expo)
+        - Both platforms
+        - Cross-platform tooling
+        - Backend development
+        - Testing environment
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_problem
+    attributes:
+      label: Current Problem
+      description: What developer experience problem are you facing?
+      placeholder: |
+        - What's frustrating or inefficient?
+        - What takes too long?
+        - What's confusing or error-prone?
+        - What's missing from the current setup?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: Proposed Solution
+      description: How would you like to improve the developer experience?
+      placeholder: |
+        - Specific tools or configurations
+        - Workflow improvements
+        - New scripts or commands
+        - Better error messages
+        - Documentation improvements
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_workflow
+    attributes:
+      label: Current Workflow
+      description: Describe your current development workflow
+      placeholder: |
+        1. How do you currently set up the project?
+        2. What commands do you run for development?
+        3. How do you test your changes?
+        4. What pain points do you encounter?
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment_details
+    attributes:
+      label: Development Environment
+      description: Details about your development environment
+      placeholder: |
+        - Operating System:
+        - Node.js version:
+        - Package manager (npm/yarn/pnpm):
+        - IDE/Editor:
+        - Terminal/Shell:
+      value: |
+        - Operating System:
+        - Node.js version:
+        - Package manager (npm/yarn/pnpm):
+        - IDE/Editor:
+        - Terminal/Shell:
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How Often Does This Affect You?
+      description: How frequently do you encounter this issue?
+      options:
+        - Every time I develop
+        - Daily
+        - Weekly
+        - Occasionally
+        - One-time setup issue
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact on Productivity
+      description: How much does this affect your productivity?
+      options:
+        - Severely blocks development
+        - Significantly slows down work
+        - Moderately annoying
+        - Minor inconvenience
+        - Would be nice to have
+    validations:
+      required: true
+
+  - type: textarea
+    id: error_messages
+    attributes:
+      label: Error Messages/Logs
+      description: Any relevant error messages or logs
+      render: shell
+
+  - type: textarea
+    id: workarounds
+    attributes:
+      label: Current Workarounds
+      description: Any workarounds you're currently using
+      placeholder: |
+        - Manual steps you take
+        - Alternative tools you use
+        - Scripts you've created
+
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples from Other Projects
+      description: Examples of good developer experience from other projects
+      placeholder: |
+        - Tools or configurations from other projects
+        - Industry best practices
+        - Specific examples of what works well
+
+  - type: dropdown
+    id: new_developer_impact
+    attributes:
+      label: New Developer Impact
+      description: Would this improvement help new developers joining the project?
+      options:
+        - "Yes - Critical for onboarding"
+        - "Yes - Would help significantly"
+        - "Yes - Minor improvement"
+        - "No - Only affects experienced developers"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: textarea
+    id: implementation_ideas
+    attributes:
+      label: Implementation Ideas
+      description: Any ideas on how this could be implemented?
+      placeholder: |
+        - Specific tools or libraries
+        - Configuration changes
+        - New npm scripts
+        - Documentation updates
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Any other context about this developer experience issue
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Developer Experience Checklist
+      description: Please confirm the following
+      options:
+        - label: I have searched existing issues for similar developer experience problems
+          required: true
+        - label: I have provided details about my development environment
+          required: true
+        - label: I am willing to test proposed solutions
+          required: false
+        - label: I understand this may require discussion with the team
+          required: true

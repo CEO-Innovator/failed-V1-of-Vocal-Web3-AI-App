@@ -1,0 +1,223 @@
+name: 🌐 Web Issue
+description: Report issues specific to the web application (Vite/React)
+title: "[Web]: "
+labels: ["web", "triage"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a web-specific issue! Please provide detailed information about your browser environment.
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      description: Which browser are you using?
+      options:
+        - Chrome
+        - Firefox
+        - Safari
+        - Edge
+        - Opera
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: browser_version
+    attributes:
+      label: Browser Version
+      description: What version of the browser?
+      placeholder: "e.g., Chrome 120.0.6099.109"
+    validations:
+      required: true
+
+  - type: input
+    id: operating_system
+    attributes:
+      label: Operating System
+      description: What operating system are you using?
+      placeholder: "e.g., Windows 11, macOS 14.2, Ubuntu 22.04"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: screen_size
+    attributes:
+      label: Screen Size/Viewport
+      description: What screen size are you using?
+      options:
+        - Mobile (< 768px)
+        - Tablet (768px - 1024px)
+        - Desktop (> 1024px)
+        - Large Desktop (> 1440px)
+        - Multiple sizes affected
+    validations:
+      required: true
+
+  - type: dropdown
+    id: development_mode
+    attributes:
+      label: Environment
+      description: Which environment are you using?
+      options:
+        - Development (npm run dev)
+        - Production Build (npm run build)
+        - Preview (npm run preview)
+        - Deployed Version
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Issue Description
+      description: A clear and concise description of the web-specific issue
+      placeholder: Describe what's happening in the web browser
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Web-specific steps to reproduce the behavior
+      placeholder: |
+        1. Open browser and navigate to the app
+        2. Click on '...'
+        3. Scroll to '...'
+        4. See error/issue
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Web Behavior
+      description: What should happen in the web browser?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Web Behavior
+      description: What actually happens in the web browser?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: responsive_design
+    attributes:
+      label: Responsive Design Issue
+      description: Is this related to responsive design?
+      options:
+        - "Yes - Layout breaks on mobile"
+        - "Yes - Layout breaks on tablet"
+        - "Yes - Layout breaks on desktop"
+        - "Yes - Cross-device inconsistency"
+        - "No"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: performance_web
+    attributes:
+      label: Web Performance Issue
+      description: Is this a web performance issue?
+      options:
+        - "Yes - Slow page load"
+        - "Yes - Slow interactions"
+        - "Yes - Memory leaks"
+        - "Yes - Bundle size issues"
+        - "Yes - Hydration issues"
+        - "No"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: javascript_errors
+    attributes:
+      label: JavaScript Errors
+      description: Are there JavaScript console errors?
+      options:
+        - "Yes - Console errors present"
+        - "Yes - Network errors"
+        - "Yes - Build/compilation errors"
+        - "No errors in console"
+    validations:
+      required: true
+
+  - type: textarea
+    id: browser_features
+    attributes:
+      label: Browser Features Involved
+      description: Which browser features are involved? (if any)
+      placeholder: |
+        - Local Storage
+        - Session Storage
+        - Web Audio API (voice features)
+        - Clipboard API
+        - Geolocation
+        - Service Workers
+        - Other: ...
+
+  - type: textarea
+    id: css_styling
+    attributes:
+      label: CSS/Styling Issues
+      description: Any CSS or styling-related problems?
+      placeholder: |
+        - Tailwind classes not applying
+        - CSS variables not working
+        - Animation issues
+        - Layout problems
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Screenshots showing the web issue
+      placeholder: Drag and drop images here
+
+  - type: textarea
+    id: console_logs
+    attributes:
+      label: Browser Console Logs
+      description: Console logs, network errors, or error messages from browser DevTools
+      render: shell
+
+  - type: dropdown
+    id: mobile_comparison
+    attributes:
+      label: Web vs Mobile
+      description: Does this issue occur on the mobile app?
+      options:
+        - "Web only"
+        - "Both web and mobile"
+        - "Haven't tested mobile"
+        - "Mobile works fine"
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Web Context
+      description: Any other web-specific context or information
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Checklist
+      description: Please confirm the following
+      options:
+        - label: I have tested this in multiple browsers (if possible)
+          required: false
+        - label: I have checked the browser console for errors
+          required: true
+        - label: I have tested different screen sizes/viewports
+          required: false
+        - label: I have searched existing web issues
+          required: true
