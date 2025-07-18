@@ -1,0 +1,195 @@
+name: 🔐 Security Vulnerability
+description: Report a security vulnerability in the Vocal Web3 application
+title: "[Security]: "
+labels: ["security", "triage"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **IMPORTANT**: If this is a critical security vulnerability, please report it privately through our [Security Advisory](https://github.com/GiulianoAgentic/vocal-web3-ai/security/advisories/new) instead of creating a public issue.
+        
+        For non-critical security improvements or questions, you can use this template.
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity Level
+      description: How severe is this security issue?
+      options:
+        - Low - Minor security improvement
+        - Medium - Potential security concern
+        - High - Significant security risk
+        - Critical - Immediate security threat
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Affected Platform
+      description: Which platform is affected?
+      options:
+        - Web (Vite)
+        - Mobile (Expo)
+        - Both
+        - Backend (Supabase)
+        - Infrastructure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: vulnerability_type
+    attributes:
+      label: Vulnerability Type
+      description: What type of security issue is this?
+      options:
+        - Authentication/Authorization
+        - Data Exposure
+        - Input Validation
+        - Cryptographic Issue
+        - Web3/Blockchain Security
+        - API Security
+        - Client-Side Security
+        - Dependency Vulnerability
+        - Configuration Issue
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Security Issue Description
+      description: Describe the security vulnerability or concern
+      placeholder: Please provide a clear description of the security issue
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Potential Impact
+      description: What could happen if this vulnerability is exploited?
+      placeholder: |
+        - Data that could be compromised
+        - Systems that could be affected
+        - User impact
+        - Business impact
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce (if applicable)
+      description: How can this vulnerability be reproduced?
+      placeholder: |
+        Please provide steps to reproduce, but avoid including actual exploit code in public issues.
+        For critical vulnerabilities, use private security advisory instead.
+
+  - type: dropdown
+    id: authentication_related
+    attributes:
+      label: Authentication Related
+      description: Is this related to user authentication or authorization?
+      options:
+        - "Yes - Supabase Auth"
+        - "Yes - Session management"
+        - "Yes - Access control"
+        - "No"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: crypto_related
+    attributes:
+      label: Cryptocurrency/Web3 Related
+      description: Is this related to cryptocurrency or Web3 functionality?
+      options:
+        - "Yes - Wallet integration"
+        - "Yes - Transaction security"
+        - "Yes - Private key handling"
+        - "Yes - Smart contract interaction"
+        - "No"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: data_exposure
+    attributes:
+      label: Data Exposure Risk
+      description: Could this lead to data exposure?
+      options:
+        - "Yes - Personal information"
+        - "Yes - Financial data"
+        - "Yes - Authentication tokens"
+        - "Yes - System information"
+        - "No data exposure risk"
+    validations:
+      required: true
+
+  - type: textarea
+    id: affected_components
+    attributes:
+      label: Affected Components
+      description: Which parts of the application are affected?
+      placeholder: |
+        - Specific files or modules
+        - API endpoints
+        - Database tables
+        - Third-party integrations
+
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Suggested Mitigation
+      description: Do you have suggestions for fixing this issue?
+      placeholder: |
+        - Immediate workarounds
+        - Long-term solutions
+        - Best practices to implement
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Any relevant security references, CVEs, or documentation
+      placeholder: |
+        - CVE numbers
+        - Security advisories
+        - Documentation links
+        - Similar issues in other projects
+
+  - type: dropdown
+    id: disclosure
+    attributes:
+      label: Responsible Disclosure
+      description: Are you following responsible disclosure practices?
+      options:
+        - "Yes - This is not a critical vulnerability"
+        - "Yes - I have reported critical issues privately"
+        - "This should be reported privately instead"
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Security Context
+      description: Any other relevant security information
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Security Checklist
+      description: Please confirm the following
+      options:
+        - label: I understand this is a public issue and have not included sensitive exploit details
+          required: true
+        - label: I have considered the impact and severity appropriately
+          required: true
+        - label: I am following responsible disclosure practices
+          required: true
+        - label: I have checked if this should be reported privately instead
+          required: true

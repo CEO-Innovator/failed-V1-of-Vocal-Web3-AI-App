@@ -1,0 +1,188 @@
+name: 📚 Documentation
+description: Request documentation improvements or report documentation issues
+title: "[Docs]: "
+labels: ["documentation", "triage"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve our documentation! Clear documentation is essential for a great developer experience.
+
+  - type: dropdown
+    id: doc_type
+    attributes:
+      label: Documentation Type
+      description: What type of documentation needs attention?
+      options:
+        - README.md
+        - API Documentation
+        - Setup/Installation Guide
+        - Development Guide
+        - Deployment Guide
+        - Code Comments/JSDoc
+        - Architecture Documentation
+        - User Guide
+        - Contributing Guidelines
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue Type
+      description: What kind of documentation issue is this?
+      options:
+        - Missing documentation
+        - Outdated information
+        - Incorrect information
+        - Unclear/confusing content
+        - Typo/grammar error
+        - Broken links
+        - Missing examples
+        - Improvement suggestion
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform_focus
+    attributes:
+      label: Platform Focus
+      description: Which platform does this documentation relate to?
+      options:
+        - Web development
+        - Mobile development
+        - Both platforms
+        - Backend/Supabase
+        - General/Cross-platform
+        - Not platform-specific
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_state
+    attributes:
+      label: Current Documentation State
+      description: What is the current state of the documentation?
+      placeholder: |
+        - What exists now?
+        - What's missing or incorrect?
+        - Where is it located?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_improvement
+    attributes:
+      label: Proposed Improvement
+      description: What should be changed or added?
+      placeholder: |
+        - Specific changes needed
+        - New content to add
+        - Structure improvements
+        - Examples to include
+    validations:
+      required: true
+
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Target Audience
+      description: Who is the primary audience for this documentation?
+      options:
+        - New developers/contributors
+        - Experienced developers
+        - End users
+        - DevOps/deployment teams
+        - Security teams
+        - All audiences
+    validations:
+      required: true
+
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use Case/Scenario
+      description: When would someone need this documentation?
+      placeholder: |
+        - What task are they trying to accomplish?
+        - What problems does this solve?
+        - What questions does this answer?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority Level
+      description: How important is this documentation improvement?
+      options:
+        - Low - Nice to have
+        - Medium - Would help developers
+        - High - Important for onboarding
+        - Critical - Blocking development
+    validations:
+      required: true
+
+  - type: textarea
+    id: examples_needed
+    attributes:
+      label: Examples Needed
+      description: What examples would be helpful?
+      placeholder: |
+        - Code examples
+        - Configuration examples
+        - Step-by-step tutorials
+        - Screenshots/diagrams
+
+  - type: textarea
+    id: related_features
+    attributes:
+      label: Related Features
+      description: Which features or components does this documentation relate to?
+      placeholder: |
+        - Voice activation features
+        - Cryptocurrency integration
+        - Supabase setup
+        - Cross-platform development
+        - Specific components or services
+
+  - type: input
+    id: file_location
+    attributes:
+      label: File Location (if applicable)
+      description: Where should this documentation be located?
+      placeholder: "e.g., README.md, docs/setup.md, src/components/README.md"
+
+  - type: textarea
+    id: existing_resources
+    attributes:
+      label: Existing Resources
+      description: Are there any existing resources that could be referenced?
+      placeholder: |
+        - External documentation
+        - Blog posts
+        - Stack Overflow answers
+        - Other projects with similar docs
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Any other context about this documentation request
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Documentation Checklist
+      description: Please confirm the following
+      options:
+        - label: I have searched existing documentation to avoid duplication
+          required: true
+        - label: I have checked if this information exists elsewhere in the project
+          required: true
+        - label: I am willing to help write or review the documentation
+          required: false
+        - label: I understand this may take time to implement
+          required: true
