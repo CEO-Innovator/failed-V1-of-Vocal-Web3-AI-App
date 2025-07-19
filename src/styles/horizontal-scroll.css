@@ -1,18 +1,12 @@
-/* Revolutionary Horizontal Scroll Styles */
+/* Revolutionary Horizontal Scroll Styles - GSAP Compatible */
 
-/* Smooth scrolling and performance optimizations */
+/* Performance optimizations only - NO scroll behavior conflicts */
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  overflow-x: hidden;
-  font-family: 'Montserrat', sans-serif;
-}
+/* REMOVED: html scroll-behavior - conflicts with GSAP */
+/* REMOVED: body overflow rules - handled in index.css */
 
 /* Horizontal scroll container */
 .horizontal-container {

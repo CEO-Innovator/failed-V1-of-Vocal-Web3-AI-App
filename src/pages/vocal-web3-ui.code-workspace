@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		}
+	],
+	"settings": {
+		"tailwindCSS.includeLanguages": {
+			"css": "css"
+		},
+		"files.associations": {
+			"*.css": "tailwindcss"
+		}
+	}
+}

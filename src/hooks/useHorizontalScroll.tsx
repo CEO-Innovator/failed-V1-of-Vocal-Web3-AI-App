@@ -61,14 +61,13 @@ export const useHorizontalScroll = (options: GSAPHorizontalScrollOptions): Horiz
   const scrollToSection = useCallback((index: number): void => {
     if (index < 0 || index >= sectionCount || !containerRef.current) return;
 
-    const container = containerRef.current;
-    const sectionWidth = container.offsetWidth;
-    const targetX = index * sectionWidth;
+    const sectionWidth = window.innerWidth;
+    const targetScrollY = index * sectionWidth;
 
     gsap.to(window, {
       duration: 1.2,
       scrollTo: {
-        y: targetX,
+        y: targetScrollY,
         autoKill: false
       },
       ease: "power2.inOut",
@@ -104,32 +103,46 @@ export const useHorizontalScroll = (options: GSAPHorizontalScrollOptions): Horiz
 
     const container = containerRef.current!;
     const sections = sectionsArray as HTMLElement[];
+    const wrapper = container.parentElement;
+
+    if (!wrapper) return;
 
     try {
+      // Clear any existing ScrollTriggers
+      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+      
       // GSAP-native horizontal scroll setup
       const totalWidth = sections.length * window.innerWidth;
+      
+      // Set body height for vertical scroll simulation
+      gsap.set("body", { 
+        height: totalWidth,
+        overflow: "visible"
+      });
       
       // Set container for horizontal layout
       gsap.set(container, {
         width: totalWidth,
         height: "100vh",
         display: "flex",
-        flexDirection: "row"
+        flexDirection: "row",
+        position: "relative"
       });
 
-      // Set each section width
+      // Set each section width and position
       gsap.set(sections, {
         width: window.innerWidth,
         height: "100vh",
-        flexShrink: 0
+        flexShrink: 0,
+        position: "relative"
       });
 
-      // Create main horizontal scroll animation
-      const horizontalTween = gsap.to(sections as HTMLElement[], {
+      // Create main horizontal scroll animation using ScrollTrigger
+      const horizontalTween = gsap.to(sections, {
         xPercent: -100 * (sections.length - 1),
         ease: ease,
         scrollTrigger: {
-          trigger: container,
+          trigger: wrapper,
           pin: true,
           scrub: speed,
           snap: snap ? {
@@ -138,6 +151,7 @@ export const useHorizontalScroll = (options: GSAPHorizontalScrollOptions): Horiz
               delay: 0.1,
               ease: "power2.inOut"
             } : undefined,
+          start: "top top",
           end: () => `+=${totalWidth - window.innerWidth}`,
           invalidateOnRefresh: true,
           anticipatePin: anticipatePin,
@@ -153,6 +167,7 @@ export const useHorizontalScroll = (options: GSAPHorizontalScrollOptions): Horiz
           onRefresh: () => {
             // Recalculate on window resize
             const newTotalWidth = sections.length * window.innerWidth;
+            gsap.set("body", { height: newTotalWidth });
             gsap.set(container, { width: newTotalWidth });
             gsap.set(sections, { width: window.innerWidth });
           }
@@ -161,6 +176,9 @@ export const useHorizontalScroll = (options: GSAPHorizontalScrollOptions): Horiz
 
       // Store ScrollTrigger reference for cleanup
       scrollTriggerRef.current = horizontalTween.scrollTrigger as ScrollTrigger;
+
+      // Force ScrollTrigger refresh after setup
+      ScrollTrigger.refresh();
 
       // GSAP-native section animations
       sections.forEach((section) => {
@@ -198,35 +216,34 @@ export const useHorizontalScroll = (options: GSAPHorizontalScrollOptions): Horiz
         headings.forEach((heading: HTMLElement) => {
           const text = heading.textContent;
           if (text) {
-            // Split text into characters for animation
+            // Split text into characters for typewriter animation
             const chars = text.split('').map(char => 
-              char === ' ' ? ' ' : `<span class="char">${char}</span>`
+              char === ' ' ? ' ' : `<span class="char" style="opacity:0">${char}</span>`
             ).join('');
-            heading.innerHTML = chars;
+            heading.innerHTML = chars + '<span class="cursor">|</span>';
             
             const charElements = heading.querySelectorAll<HTMLElement>('.char');
-            if (charElements.length > 0) {
-              gsap.fromTo(charElements, 
-                {
-                  opacity: 0,
-                  y: 30,
-                  rotationX: -90
-                },
-                {
-                  opacity: 1,
-                  y: 0,
-                  rotationX: 0,
-                  duration: 0.8,
-                  stagger: 0.03,
-                  ease: "back.out(1.7)",
-                  scrollTrigger: {
-                    trigger: heading,
-                    start: "left 70%",
-                    containerAnimation: horizontalTween,
-                    toggleActions: "play none none reverse"
-                  }
+            const cursor = heading.querySelector<HTMLElement>('.cursor');
+            if (charElements.length > 0 && cursor) {
+              // Typewriter animation
+              gsap.timeline({
+                scrollTrigger: {
+                  trigger: heading,
+                  start: "left 70%",
+                  containerAnimation: horizontalTween,
+                  toggleActions: "play none none reverse"
                 }
-              );
+              })
+              .to(charElements, {
+                opacity: 1,
+                duration: 0.05,
+                stagger: 0.05,
+                ease: "none",
+                onStart: () => {
+                  gsap.to(cursor, { opacity: 0.5, repeat: -1, yoyo: true, duration: 0.5 });
+                }
+              })
+              .to(cursor, { opacity: 0, duration: 0.2 }, ">");
             }
           }
         });
@@ -311,27 +328,5 @@ export const useHorizontalScroll = (options: GSAPHorizontalScrollOptions): Horiz
   };
 };
 
-/**
- * GSAP-Native Horizontal Scroll Progress Indicator
- * Why: Provides visual feedback for horizontal scroll progress
- * How: Uses CSS custom properties updated by GSAP ScrollTrigger
- */
-export const HorizontalScrollIndicator: React.FC = () => {
-  return (
-    <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none">
-      <div className="bg-black/20 backdrop-blur-sm rounded-full px-6 py-3 border border-white/20">
-        <div className="flex items-center space-x-3">
-          <div className="w-2 h-2 bg-white/40 rounded-full"></div>
-          <div 
-            className="h-1 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 rounded-full transition-all duration-300 ease-out"
-            style={{
-              width: `calc(var(--scroll-progress, 0) * 120px)`,
-              minWidth: '4px'
-            }}
-          ></div>
-          <div className="w-2 h-2 bg-white/40 rounded-full"></div>
-        </div>
-      </div>
-    </div>
-  );
-};
+// HorizontalScrollIndicator component moved to src/components/shared/HorizontalScrollIndicator.tsx
+// to maintain Fast Refresh compatibility (hooks and components should be in separate files)
