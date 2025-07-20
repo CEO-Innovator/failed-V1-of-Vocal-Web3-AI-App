@@ -1,12 +1,12 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { initializeGSAP } from './utils/gsap-config';
 import { HomePage } from './pages/HomePage';
 import './styles/horizontal-scroll.css';
 
 /**
- * Main App component - Single-page application
- * Why: Renders the home page with integrated solutions content
- * How: GSAP initialization with HomePage component
+ * Main App component - simplified single page application
+ * Why: Focuses on the main HomePage with clean navigation
+ * How: GSAP initialization with direct HomePage rendering
  */
 function App() {
   useEffect(() => {
@@ -24,7 +24,7 @@ function App() {
     initializeApp();
   }, []);
 
-  // Render immediately - no loading screen
+  // Render HomePage directly
   return (
     <div className="bg-black text-white min-h-screen">
       <HomePage />

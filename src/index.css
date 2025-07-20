@@ -1,5 +1,5 @@
-/* Import Montserrat font */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap');
+/* Import Montserrat font with all required weights */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
 @import "tailwindcss";
 
@@ -59,7 +59,7 @@
 
 /* Core design system CSS variables */
 :root {
-  --primary-bg: #2245C1;
+  --primary-bg: #232946;
   --text-primary: #FFFFFF;
   --accent-primary: #4F46E5;
   --success: #10B981;
@@ -71,7 +71,7 @@
 
 /* Ensure consistent background across all pages */
 body {
-  background: linear-gradient(135deg, #2245C1 0%, #4A4A4A 100%);
+  background: var(--primary-bg);
   min-height: 100vh;
   color: #FFFFFF;
 }
@@ -185,6 +185,90 @@ body {
   }
 }
 
+/* Container utilities for better responsive layout */
+.container-responsive {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 4vw;
+}
+
+@media (min-width: 768px) {
+  .container-responsive {
+    padding: 0 6vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-responsive {
+    padding: 0 8vw;
+  }
+}
+
+/* Improved grid spacing */
+.grid-responsive {
+  display: grid;
+  gap: 4vw;
+}
+
+@media (min-width: 768px) {
+  .grid-responsive {
+    gap: 3vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-responsive {
+    gap: 2vw;
+  }
+}
+
+/* Text scaling utilities */
+.text-responsive-sm {
+  font-size: clamp(0.875rem, 2.5vw, 1rem);
+}
+
+.text-responsive-base {
+  font-size: clamp(1rem, 3vw, 1.125rem);
+}
+
+.text-responsive-lg {
+  font-size: clamp(1.125rem, 3.5vw, 1.25rem);
+}
+
+.text-responsive-xl {
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+}
+
+.text-responsive-2xl {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.text-responsive-3xl {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.text-responsive-4xl {
+  font-size: clamp(2.5rem, 7vw, 4rem);
+}
+
+/* Spacing utilities with viewport units */
+.spacing-responsive-sm {
+  margin: 2vh 0;
+}
+
+.spacing-responsive-md {
+  margin: 4vh 0;
+}
+
+.spacing-responsive-lg {
+  margin: 6vh 0;
+}
+
+.spacing-responsive-xl {
+  margin: 8vh 0;
+}
+
 /* GSAP Horizontal Scroll Compatible Styles */
 html {
   -webkit-overflow-scrolling: touch;
@@ -228,16 +312,33 @@ body {
   position: relative;
   will-change: transform;
   backface-visibility: hidden;
-  padding: 2rem;
+  padding: 0;
   z-index: 10;
 }
 
+/* Improved section spacing with percentage-based layout */
 section {
-  padding: 4rem;
+  padding: 5vh 5vw;
   box-sizing: border-box;
   position: relative;
   z-index: 20;
   min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive section padding */
+@media (max-width: 768px) {
+  section {
+    padding: 8vh 4vw;
+  }
+}
+
+@media (max-width: 480px) {
+  section {
+    padding: 6vh 3vw;
+  }
 }
 
 /* Button styles using v4 @apply syntax */
