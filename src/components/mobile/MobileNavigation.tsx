@@ -14,10 +14,6 @@ interface MobileNavProps {
 export const MobileNavigation: React.FC<MobileNavProps> = ({ currentRoute, onNavigate }) => {
   const navigationItems = [
     { id: 'home', label: 'Home', route: '/' },
-    { id: 'features', label: 'Features', route: '/features' },
-    { id: 'solutions', label: 'Solutions', route: '/solutions' },
-    { id: 'how-it-works', label: 'How It Works', route: '/how-it-works' },
-    { id: 'dashboard', label: 'Dashboard', route: '/dashboard' },
   ];
 
   return (

@@ -15,8 +15,8 @@ export const HorizontalScrollIndicator: React.FC = () => {
           <div 
             className="h-1 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 rounded-full transition-all duration-300 ease-out"
             style={{
-              width: `calc(var(--scroll-progress, 0) * 120px)`,
-              minWidth: '4px'
+              width: `calc(var(--scroll-progress, 0) * 7.5rem)`,
+              minWidth: '0.25rem'
             }}
           ></div>
           <div className="w-2 h-2 bg-white/40 rounded-full"></div>

@@ -35,13 +35,7 @@ import { CustomEase } from "gsap/CustomEase";
 import { CustomBounce } from "gsap/CustomBounce";
 import { CustomWiggle } from "gsap/CustomWiggle";
 
-// High-FPS Performance Optimizations
-import { 
-  initializeHighFPS, 
-  autoOptimizePerformance, 
-  PerformanceLevel,
-  FPSMonitor 
-} from './high-fps-config';
+// Standard GSAP configuration without FPS optimizations
 
 /**
  * Register all GSAP plugins for use throughout the application
@@ -86,21 +80,7 @@ export const initializeGSAP = async () => {
       CustomWiggle
     );
 
-    // Auto-detect and optimize for high FPS
-    const optimalLevel = await autoOptimizePerformance();
-    initializeHighFPS(optimalLevel);
-
-    // Initialize FPS monitoring in development
-    if (process.env.NODE_ENV === 'development') {
-      const fpsMonitor = new FPSMonitor((fps) => {
-        console.log(`🎯 Current FPS: ${fps} (Target: ${optimalLevel})`);
-      });
-      
-      // Store monitor globally for debugging
-      (window as any).fpsMonitor = fpsMonitor;
-    }
-
-    console.log(`✅ GSAP plugins initialized successfully with ${optimalLevel} optimization!`);
+    console.log(`✅ GSAP plugins initialized successfully!`);
     console.log("🚀 All plugins are now 100% FREE!");
     
   } catch (error) {

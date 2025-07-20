@@ -13,7 +13,7 @@
   position: relative;
   will-change: transform;
   backface-visibility: hidden;
-  perspective: 1000px;
+  perspective: 62.5rem;
 }
 
 /* Section styling */
@@ -52,10 +52,10 @@
 /* Glassmorphism effects */
 .glass-card {
   background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(1.25rem);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border-radius: 1.25rem;
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
 }
 
@@ -140,17 +140,17 @@
 /* Scroll indicators */
 .scroll-indicator {
   position: fixed;
-  bottom: 30px;
+  bottom: 1.875rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
   display: flex;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .scroll-dot {
-  width: 12px;
-  height: 12px;
+  width: 0.75rem;
+  height: 0.75rem;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.3);
   cursor: pointer;
@@ -168,7 +168,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  height: 4px;
+  height: 0.25rem;
   background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
   z-index: 1000;
   transform-origin: left;
@@ -252,21 +252,21 @@
 /* Responsive design */
 @media (max-width: 768px) {
   .horizontal-section {
-    padding: 20px;
+    padding: 1.25rem;
   }
   
   .glass-card {
-    padding: 20px;
-    margin: 10px 0;
+    padding: 1.25rem;
+    margin: 0.625rem 0;
   }
   
   .scroll-indicator {
-    bottom: 20px;
+    bottom: 1.25rem;
   }
   
   .scroll-dot {
-    width: 10px;
-    height: 10px;
+    width: 0.625rem;
+    height: 0.625rem;
   }
 }
 
@@ -337,3 +337,5 @@
     border: 2px solid #000;
   }
 }
+
+
