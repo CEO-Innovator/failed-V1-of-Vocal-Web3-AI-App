@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { initializeGSAP } from './utils/gsap-config';
 import { HomePage } from './pages/HomePage';
-import './styles/horizontal-scroll.css';
 
 /**
  * Main App component - simplified single page application

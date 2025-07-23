@@ -8,7 +8,6 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 
 // Core Animation Plugins
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TextPlugin } from "gsap/TextPlugin";
 import { Draggable } from "gsap/Draggable";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
@@ -50,7 +49,6 @@ export const initializeGSAP = async () => {
       useGSAP,
       
       // Core Plugins
-      ScrollTrigger,
       TextPlugin,
       Draggable,
       ScrollToPlugin,
@@ -99,7 +97,6 @@ export { gsap, useGSAP };
  * Why: Allows components to access specific plugin functionality
  */
 export {
-  ScrollTrigger,
   TextPlugin,
   Draggable,
   ScrollToPlugin,
