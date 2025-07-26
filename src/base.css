@@ -1,0 +1,38 @@
+/* Base styles for Vocal Web3 UI */
+
+/* Import Montserrat font with all required weights */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+/* Global Montserrat application - Core requirement */
+* {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Core design system CSS variables */
+:root {
+  --primary-bg: #2245C1;
+  --text-primary: #FFFFFF;
+  --accent-primary: #4F46E5;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --processing: #8B5CF6;
+  --completion: #06D6A0;
+}
+
+/* Ensure consistent background across all pages */
+body {
+  background: var(--primary-bg);
+  min-height: 100vh;
+  color: #FFFFFF;
+}
+
+/* Hide scrollbars for modern look while keeping scroll functionality */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* WebKit browsers (Chrome, Safari, Edge) */
+}

@@ -1,0 +1,128 @@
+/* Responsive designs for Vocal Web3 UI */
+
+/* Responsive design - mobile first */
+@media (max-width: 768px) {
+  .spacing-lg { margin: 1rem; }
+  .touch-target {
+    min-height: 3rem;
+    min-width: 3rem;
+  }
+}
+
+/* Container utilities for better responsive layout */
+/* Responsive Container */
+.container-responsive {
+  width: 100%;
+  max-width: clamp(600px, 90vw, 900px);
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  font-size: clamp(3rem, 6vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .container-responsive {
+    max-width: 95vw;
+    padding: 1rem;
+    font-size: clamp(2rem, 5vw, 4rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-responsive {
+    flex-direction: row;
+    justify-content: space-between;
+    font-size: clamp(4rem, 7vw, 6rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .container-responsive {
+    padding: 0 6vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-responsive {
+    padding: 0 8vw;
+  }
+}
+
+/* Improved grid spacing */
+.grid-responsive {
+  display: grid;
+  gap: 4vw;
+}
+
+@media (min-width: 768px) {
+  .grid-responsive {
+    gap: 3vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-responsive {
+    gap: 2vw;
+  }
+}
+
+/* Text scaling utilities */
+.text-responsive-sm {
+  font-size: clamp(0.875rem, 2.5vw, 1rem);
+}
+
+.text-responsive-base {
+  font-size: clamp(1rem, 3vw, 1.125rem);
+}
+
+.text-responsive-lg {
+  font-size: clamp(1.125rem, 3.5vw, 1.25rem);
+}
+
+.text-responsive-xl {
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+}
+
+.text-responsive-2xl {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.text-responsive-3xl {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.text-responsive-4xl {
+  font-size: clamp(2.5rem, 7vw, 4rem);
+}
+
+/* Spacing utilities with viewport units */
+.spacing-responsive-sm {
+  margin: 2vh 0;
+}
+
+.spacing-responsive-md {
+  margin: 4vh 0;
+}
+
+.spacing-responsive-lg {
+  margin: 6vh 0;
+}
+
+.spacing-responsive-xl {
+  margin: 8vh 0;
+}
+
+/* Responsive section padding */
+@media (max-width: 768px) {
+  section {
+    padding: 8vh 4vw;
+  }
+}
+
+@media (max-width: 480px) {
+  section {
+    padding: 6vh 3vw;
+  }
+}

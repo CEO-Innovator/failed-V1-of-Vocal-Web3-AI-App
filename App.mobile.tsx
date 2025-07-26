@@ -2,20 +2,6 @@ import { registerRootComponent } from 'expo';
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import { View, Text, StyleSheet, SafeAreaView } from 'react-native';
-import * as Sentry from '@sentry/react-native';
-
-// Initialize Sentry
-Sentry.init({
-  dsn: 'https://7f0a26e5fce3c03b43bc34e30e3f1860@o4509672018345985.ingest.us.sentry.io/4509672033157120', // Replace with your actual DSN if different
-  // Opt out of sending default PII to limit data shared with third parties
-  // For more information, visit: https://docs.sentry.io/platforms/react-native/data-management/data-collected/
-  sendDefaultPii: false,
-  tracesSampleRate: 1.0,
-  profilesSampleRate: 1.0,
-  replaysSessionSampleRate: 0.1,
-  replaysOnErrorSampleRate: 1.0,
-  integrations: [Sentry.mobileReplayIntegration()],
-});
 
 
 /**
@@ -23,9 +9,6 @@ Sentry.init({
  * Implements design system colors and mobile-first approach
  */
 function AppComponent() {
-  // Test Sentry integration with an intentional error
-  // throw new Error('My first Sentry error!'); // Removed to restore normal functionality
-
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="light" backgroundColor="#2245C1" />
@@ -74,8 +57,8 @@ const styles = StyleSheet.create({
   },
 });
 
-// Wrap with Sentry for error boundaries and performance monitoring
-export default Sentry.wrap(AppComponent);
+// Export the main component
+export default AppComponent;
 
 // Register the main component
-registerRootComponent(Sentry.wrap(AppComponent));
+registerRootComponent(AppComponent);

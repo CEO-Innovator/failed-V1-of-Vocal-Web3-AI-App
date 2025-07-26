@@ -1,0 +1,208 @@
+/* Component-specific styles for Vocal Web3 UI */
+
+/* Utility classes for consistent design system */
+.text-primary {
+  color: var(--text-primary);
+}
+
+.bg-primary {
+  background-color: var(--primary-bg);
+}
+
+.text-warning {
+  color: var(--warning);
+}
+
+.bg-warning {
+  background-color: var(--warning);
+}
+
+.text-error {
+  color: var(--error);
+}
+
+.bg-error {
+  background-color: var(--error);
+}
+
+.text-success {
+  color: var(--success);
+}
+
+.bg-success {
+  background-color: var(--success);
+}
+
+/* Additional vocal theme utilities */
+.text-vocal-white {
+  color: #FFFFFF;
+}
+
+.bg-vocal-primary {
+  background-color: #000000;
+}
+
+.bg-vocal-section {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+/* Modern futuristic gradient backgrounds */
+.bg-primary-gradient {
+  background: linear-gradient(135deg, #2245C1 0%, #4A4A4A 100%);
+}
+
+.bg-section-gradient {
+  background: linear-gradient(180deg, #2245C1 0%, #4A4A4A 50%, #6B7280 100%);
+}
+
+/* Rem-based spacing system utilities */
+.spacing-xs { margin: 0.5rem; }
+.spacing-sm { margin: 1rem; }
+.spacing-md { margin: 1.5rem; }
+.spacing-lg { margin: 2rem; }
+
+/* Touch target requirements (rem-based) */
+.touch-target {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+
+/* Solana wallet adapter style overrides for design compliance */
+/* Responsive Buttons */
+.wallet-adapter-button, .vocal-button, button {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  border-radius: 0.5rem;
+  padding: clamp(0.75rem, 2vw, 1rem) clamp(1.5rem, 4vw, 2rem);
+  transition: all 0.2s ease;
+  min-height: clamp(44px, 10vh, 60px);
+  box-shadow: none !important;
+  border: 1px solid #00000030 !important;
+  text-shadow: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+}
+
+.wallet-adapter-button:hover, .vocal-button:hover {
+  background-color: #000000 !important;
+  opacity: 0.9;
+}
+
+.wallet-adapter-button[disabled] {
+  background-color: #404144;
+  color: #999999;
+  cursor: not-allowed;
+}
+
+.wallet-adapter-modal {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.wallet-adapter-modal-title {
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Safari and Chrome */
+}
+
+/* Customizable scrollbar styling */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Optional performance optimizations for scrolling elements */
+.scroll-container {
+  /* Remove these if they interfere with custom animations */
+  /* backface-visibility: hidden; */
+  /* will-change: transform; */
+}
+
+/* Improved section spacing with percentage-based layout */
+section {
+  padding: 5vh 5vw;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 20;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Button styles using v4 @apply syntax */
+.btn-primary {
+  @apply bg-black text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 hover:bg-gray-900;
+}
+
+.btn-secondary {
+  @apply bg-gray-800 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 hover:bg-gray-700;
+}
+
+.btn-vivid {
+  @apply bg-vocal-primary text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 hover:bg-blue-700;
+}
+
+/* Text utility classes */
+.text-vivid-white {
+  @apply text-white;
+}
+
+.text-ultra-white {
+  @apply text-white;
+}
+
+/* Enhanced Gradient Buttons */
+.btn-gradient-vivid {
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.btn-gradient-vivid:hover {
+  background: linear-gradient(135deg, #1a1a1a 0%, #333333 50%, #1a1a1a 100%);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Enhanced Login Button */
+.login-btn {
+  background: linear-gradient(135deg, #000000 0%, #2d2d2d 50%, #000000 100%);
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+}
