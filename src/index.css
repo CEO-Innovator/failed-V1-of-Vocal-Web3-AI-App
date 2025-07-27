@@ -15,13 +15,6 @@
   --color-processing: #8B5CF6;
   --color-completion: #06D6A0;
   
-  /* Legacy support colors */
-  --color-vocal-primary: #2245C1;
-  --color-vocal-white: #FFFFFF;
-  --color-vocal-black: #000000;
-  --color-vivid-black: #000000;
-  --color-vocal-warning: #F59E0B;
-  
   /* Font family */
   --font-montserrat: "Montserrat", sans-serif;
   --font-sans: "Montserrat", sans-serif;
@@ -51,4 +44,10 @@ html {
 body {
   margin: 0;
   padding: 0;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
 }

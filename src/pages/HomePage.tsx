@@ -11,7 +11,7 @@ import { CTA } from '../components/sections/CTA';
 
 export const HomePage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#2245C1]">
+    <div className="min-h-screen bg-[#0A2540]">
       <HeroSection />
       <HowItWorks />
       <AssetsSwaps />

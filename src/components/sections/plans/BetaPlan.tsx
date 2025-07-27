@@ -3,7 +3,7 @@ import { CheckCircle } from 'lucide-react';
 
 export const BetaPlan: React.FC = () => {
   return (
-    <div className="bg-[#2245C1] rounded-2xl p-8 relative">
+    <div className="bg-[#0A2540] rounded-2xl p-8 relative">
       <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
         <span className="bg-white text-black px-4 py-2 rounded-full text-sm font-semibold">
           Elegant Web3 Deal

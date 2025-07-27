@@ -19,7 +19,8 @@ export const HeroSection: React.FC = () => {
   }, [texts.length]);
 
   return (
-    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
+    <div className="relative">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
         <div className="text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
             <span className="block">Vocal Web3 AI</span>
@@ -42,5 +43,6 @@ export const HeroSection: React.FC = () => {
           </p>
         </div>
       </div>
+    </div>
   );
 };

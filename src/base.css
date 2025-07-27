@@ -6,25 +6,36 @@
 /* Global Montserrat application - Core requirement */
 * {
   font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 /* Core design system CSS variables */
 :root {
-  --primary-bg: #2245C1;
+  /* Essential colors only */
+  --primary: #6B46C1;
+  --accent: #00D9FF;
+  --bg-primary: #0F0F0F;
   --text-primary: #FFFFFF;
-  --accent-primary: #4F46E5;
-  --success: #10B981;
-  --warning: #F59E0B;
-  --error: #EF4444;
-  --processing: #8B5CF6;
-  --completion: #06D6A0;
+  --text-secondary: #A0A0A0;
+  
+  /* Essential responsive font sizes */
+  --font-base: clamp(1rem, 2.5vw, 1.125rem);
+  --font-lg: clamp(1.125rem, 3vw, 1.25rem);
+  --font-xl: clamp(1.25rem, 3.5vw, 1.5rem);
+  --font-2xl: clamp(1.5rem, 4vw, 2rem);
+  --font-hero: clamp(2.5rem, 6vw, 5rem);
 }
 
 /* Ensure consistent background across all pages */
 body {
-  background: var(--primary-bg);
+  background: var(--bg-primary);
+  color: var(--text-primary);
   min-height: 100vh;
-  color: #FFFFFF;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Hide scrollbars for modern look while keeping scroll functionality */

@@ -3,7 +3,7 @@ import { CheckCircle } from 'lucide-react';
 
 export const AlphaPlan: React.FC = () => {
   return (
-    <div className="bg-[#2245C1] rounded-2xl p-8">
+    <div className="bg-[#0A2540] rounded-2xl p-8">
       <h3 className="text-2xl font-bold text-white mb-4">Alpha Plan</h3>
       <p className="text-cyan-400 text-lg font-semibold mb-6">Coming Soon</p>
       <ul className="space-y-3 mb-8">

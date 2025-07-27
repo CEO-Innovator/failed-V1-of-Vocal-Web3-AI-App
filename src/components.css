@@ -1,71 +1,66 @@
-/* Component-specific styles for Vocal Web3 UI */
+/* Component styles for Vocal Web3 UI */
 
-/* Utility classes for consistent design system */
-.text-primary {
+/* Text utilities */
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-accent { color: var(--accent); }
+
+/* Background utilities */
+.bg-primary { background-color: var(--bg-primary); }
+.bg-secondary { background-color: var(--bg-secondary); }
+
+/* Button base styles */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.2s ease;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  min-height: 2.75rem;
+  background-color: var(--primary);
   color: var(--text-primary);
 }
 
-.bg-primary {
-  background-color: var(--primary-bg);
+button:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
 }
 
-.text-warning {
-  color: var(--warning);
+button:active {
+  transform: translateY(0);
 }
 
-.bg-warning {
-  background-color: var(--warning);
+/* Button variants */
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--primary);
 }
 
-.text-error {
-  color: var(--error);
+.btn-secondary:hover {
+  background-color: var(--primary);
+  opacity: 1;
 }
 
-.bg-error {
-  background-color: var(--error);
+/* Wallet adapter overrides */
+.wallet-adapter-button {
+  background-color: var(--primary) !important;
+  padding: 0.75rem 1.5rem !important;
+  font-size: 1rem !important;
+  border-radius: 0.5rem !important;
 }
 
-.text-success {
-  color: var(--success);
+/* Focus states */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-.bg-success {
-  background-color: var(--success);
-}
-
-/* Additional vocal theme utilities */
-.text-vocal-white {
-  color: #FFFFFF;
-}
-
-.bg-vocal-primary {
-  background-color: #000000;
-}
-
-.bg-vocal-section {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-}
-
-/* Modern futuristic gradient backgrounds */
-.bg-primary-gradient {
-  background: linear-gradient(135deg, #2245C1 0%, #4A4A4A 100%);
-}
-
-.bg-section-gradient {
-  background: linear-gradient(180deg, #2245C1 0%, #4A4A4A 50%, #6B7280 100%);
-}
-
-/* Rem-based spacing system utilities */
-.spacing-xs { margin: 0.5rem; }
-.spacing-sm { margin: 1rem; }
-.spacing-md { margin: 1.5rem; }
-.spacing-lg { margin: 2rem; }
-
-/* Touch target requirements (rem-based) */
-.touch-target {
-  min-height: 2.75rem;
-  min-width: 2.75rem;
+/* Loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 /* Solana wallet adapter style overrides for design compliance */
@@ -163,15 +158,15 @@ section {
 
 /* Button styles using v4 @apply syntax */
 .btn-primary {
-  @apply bg-black text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 hover:bg-gray-900;
+  @apply bg-[#0A2540] text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-gray-900;
 }
 
 .btn-secondary {
-  @apply bg-gray-800 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 hover:bg-gray-700;
+  @apply bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-gray-700;
 }
 
 .btn-vivid {
-  @apply bg-vocal-primary text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 hover:bg-blue-700;
+  @apply bg-vocal-primary text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-blue-700;
 }
 
 /* Text utility classes */
@@ -188,15 +183,12 @@ section {
   background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
   border: 2px solid rgba(255, 255, 255, 0.6);
   color: #ffffff;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   transition: all 0.3s ease;
 }
 
 .btn-gradient-vivid:hover {
   background: linear-gradient(135deg, #1a1a1a 0%, #333333 50%, #1a1a1a 100%);
   border-color: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   transform: translateY(-2px);
 }
 
