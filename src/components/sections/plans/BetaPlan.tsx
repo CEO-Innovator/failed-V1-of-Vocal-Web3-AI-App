@@ -3,50 +3,48 @@ import { CheckCircle } from 'lucide-react';
 
 export const BetaPlan: React.FC = () => {
   return (
-    <div className="bg-[#0A2540] rounded-2xl p-8 relative">
-      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-        <span className="bg-white text-black px-4 py-2 rounded-full text-sm font-semibold">
+    <div className="card-responsive relative">
+      <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-10">
+        <span className="bg-cyan-500 text-black px-3 py-1 rounded-full font-semibold text-sm whitespace-nowrap">
           Elegant Web3 Deal
         </span>
       </div>
-      <h3 className="text-2xl font-bold text-white mb-4">Beta Plan</h3>
-      <p className="text-cyan-400 text-lg font-semibold mb-6">$50/month</p>
-      <ul className="space-y-3 text-gray-300 mb-8">
-        <li className="flex items-center">
-          <div className="bg-white rounded-lg p-1 flex-shrink-0 mr-3">
-            <CheckCircle className="w-5 h-5 text-black" />
+      <h3 className="title-subtitle mt-4">Beta Plan</h3>
+      <p className="text-cyan font-semibold mb-6">$50/month</p>
+      <ul className="space-y-3 mb-8">
+        <li className="flex items-start gap-3">
+          <div className="icon rounded-lg flex-shrink-0">
+            <CheckCircle className="w-5 h-5" />
           </div>
-          Includes a free dedicated phone number.
+          <span className="section-text">Includes a free dedicated phone number.</span>
         </li>
-        <li className="flex items-center">
-          <div className="bg-white rounded-lg p-1 flex-shrink-0 mr-3">
-            <CheckCircle className="w-5 h-5 text-black" />
+        <li className="flex items-start gap-3">
+          <div className="icon rounded-lg flex-shrink-0">
+            <CheckCircle className="w-5 h-5" />
           </div>
-          Includes 100 minutes of free calls per month.
+          <span className="section-text">Includes 100 minutes of free calls per month.</span>
         </li>
-        <li className="flex items-center">
-          <div className="bg-white rounded-lg p-1 flex-shrink-0 mr-3">
-            <CheckCircle className="w-5 h-5 text-black" />
+        <li className="flex items-start gap-3">
+          <div className="icon rounded-lg flex-shrink-0">
+            <CheckCircle className="w-5 h-5" />
           </div>
-          Additional minutes at $0.25 per minute.
+          <span className="section-text">Additional minutes at $0.25 per minute.</span>
         </li>
-        <li className="flex items-center">
-          <div className="bg-white rounded-lg p-1 flex-shrink-0 mr-3">
-            <CheckCircle className="w-5 h-5 text-black" />
+        <li className="flex items-start gap-3">
+          <div className="icon rounded-lg flex-shrink-0">
+            <CheckCircle className="w-5 h-5" />
           </div>
-          Higher Call limits per day to use Vocal Web3 AI researcher.
+          <span className="section-text">Higher Call limits per day to use Vocal Web3 AI researcher.</span>
         </li>
-        <li className="flex items-center">
-          <div className="bg-white rounded-lg p-1 flex-shrink-0 mr-3">
-            <CheckCircle className="w-5 h-5 text-black" />
+        <li className="flex items-start gap-3">
+          <div className="icon rounded-lg flex-shrink-0">
+            <CheckCircle className="w-5 h-5" />
           </div>
-          Connect & chat to transact with your MetaMask Wallet, powered by AI.
+          <span className="section-text">Connect & chat to transact with your MetaMask Wallet, powered by AI.</span>
         </li>
       </ul>
       <div className="flex justify-center">
-        <button 
-          className="bg-white hover:bg-gray-100 text-black rounded-lg px-6 py-3 font-bold transition-all duration-200 inline-flex items-center justify-center"
-        >
+        <button>
           Sign up for free now
         </button>
       </div>

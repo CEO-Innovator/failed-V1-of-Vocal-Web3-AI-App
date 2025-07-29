@@ -1,14 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import { textContent } from '../../content/text';
 
 export const HeroSection: React.FC = () => {
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
 
-  const texts = [
-    "Voice-First Web3 AI Banking",
-    "Secure Crypto Transactions",
-    "Interface-Less Trading",
-    "Smart Contract Powered"
-  ];
+  const texts = textContent.hero.rotatingTexts;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -19,28 +15,28 @@ export const HeroSection: React.FC = () => {
   }, [texts.length]);
 
   return (
-    <div className="relative">
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
-        <div className="text-center">
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-            <span className="block">Vocal Web3 AI</span>
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">
+    <div className="section-wide">
+      <div className="hero-container">
+        <div className="text-center mb-8">
+          <div className="h-20 flex items-center justify-center">
+            <p className="text-cyan-body mb-6 transition-opacity duration-500 ease-in-out">
               {texts[currentTextIndex]}
-            </span>
-          </h1>
-          <p className="text-xl text-white mb-8 max-w-4xl mx-auto">
-            A non-custodial, voice-first Web3 AI banker that lets you buy, sell & swap crypto in the fastest, interface-less way possible on Web3 over a phone call.
-          </p>
-          <div className="flex justify-center items-center mb-12">
-            <button
-              className="bg-white hover:bg-gray-100 text-black px-8 py-4 rounded-lg font-bold transition-all duration-300"
-            >
-              Sign up for free now
-            </button>
+            </p>
           </div>
-          <p className="text-base text-cyan-400 max-w-[600px] mx-auto">
-            Presented by <span className="text-white font-semibold">Giuliano Agentic Innovators</span>
-          </p>
+        </div>
+        
+        <h1 className="title-hero">
+          {textContent.hero.mainTitle}
+        </h1>
+        
+        <p className="section-text">
+          {textContent.hero.subtitle}
+        </p>
+        
+        <div className="flex justify-center">
+          <button>
+            {textContent.hero.ctaButton}
+          </button>
         </div>
       </div>
     </div>

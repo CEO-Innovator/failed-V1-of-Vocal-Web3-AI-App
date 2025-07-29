@@ -1,20 +1,19 @@
 import React from 'react';
+import { textContent } from '../../content/text';
 
 export const CTA: React.FC = () => {
   return (
-    <div className="py-16">
-      <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-white mb-4">
-          Ready to Experience Voice-First Web3?
+    <div className="section-wide">
+      <div className="hero-container">
+        <h2 className="title-subtitle">
+          {textContent.cta.title}
         </h2>
-        <p className="text-xl text-white mb-8">
-          
+        <p className="section-text">
+          {textContent.cta.description}
         </p>
         <div className="flex justify-center">
-          <button
-            className="bg-white text-black px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300 inline-flex items-center justify-center"
-          >
-            Sign up for free now
+          <button>
+            {textContent.cta.button}
           </button>
         </div>
       </div>

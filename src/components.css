@@ -1,200 +1,110 @@
-/* Component styles for Vocal Web3 UI */
-
-/* Text utilities */
-.text-primary { color: var(--text-primary); }
-.text-secondary { color: var(--text-secondary); }
-.text-accent { color: var(--accent); }
-
-/* Background utilities */
-.bg-primary { background-color: var(--bg-primary); }
-.bg-secondary { background-color: var(--bg-secondary); }
-
-/* Button base styles */
+/* Buttons - White background, black text */
 button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  outline: none;
-  transition: all 0.2s ease;
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  border-radius: 0.5rem;
-  min-height: 2.75rem;
-  background-color: var(--primary);
-  color: var(--text-primary);
-}
-
-button:hover {
-  transform: translateY(-1px);
-  opacity: 0.9;
-}
-
-button:active {
-  transform: translateY(0);
-}
-
-/* Button variants */
-.btn-secondary {
-  background-color: transparent;
-  border: 1px solid var(--primary);
-}
-
-.btn-secondary:hover {
-  background-color: var(--primary);
-  opacity: 1;
-}
-
-/* Wallet adapter overrides */
-.wallet-adapter-button {
-  background-color: var(--primary) !important;
-  padding: 0.75rem 1.5rem !important;
-  font-size: 1rem !important;
-  border-radius: 0.5rem !important;
-}
-
-/* Focus states */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* Loading spinner */
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Solana wallet adapter style overrides for design compliance */
-/* Responsive Buttons */
-.wallet-adapter-button, .vocal-button, button {
-  background: #FFFFFF !important;
-  color: #000000 !important;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 900;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-montserrat);
+  font-weight: 700;
   border-radius: 0.5rem;
   padding: clamp(0.75rem, 2vw, 1rem) clamp(1.5rem, 4vw, 2rem);
   transition: all 0.2s ease;
-  min-height: clamp(44px, 10vh, 60px);
-  box-shadow: none !important;
-  border: 1px solid #00000030 !important;
-  text-shadow: none !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  min-height: 44px;
+  border: none;
+  cursor: pointer;
   font-size: clamp(1rem, 2.5vw, 1.25rem);
+  display: block;
+  margin: 0 auto;
 }
 
-.wallet-adapter-button:hover, .vocal-button:hover {
-  background-color: #000000 !important;
-  opacity: 0.9;
+button:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-1px);
 }
 
-.wallet-adapter-button[disabled] {
-  background-color: #404144;
-  color: #999999;
-  cursor: not-allowed;
-}
-
-.wallet-adapter-modal {
-  font-family: 'Montserrat', sans-serif;
-}
-
-.wallet-adapter-modal-title {
-  color: #FFFFFF;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 600;
-}
-
-/* Hide scrollbar utility */
-.scrollbar-hide {
-  -ms-overflow-style: none;  /* Internet Explorer 10+ */
-  scrollbar-width: none;  /* Firefox */
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;  /* Safari and Chrome */
-}
-
-/* Customizable scrollbar styling */
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-html::-webkit-scrollbar-track,
-body::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.1);
-}
-
-html::-webkit-scrollbar-thumb,
-body::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.3);
-  border-radius: 4px;
-}
-
-html::-webkit-scrollbar-thumb:hover,
-body::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.5);
-}
-
-/* Optional performance optimizations for scrolling elements */
-.scroll-container {
-  /* Remove these if they interfere with custom animations */
-  /* backface-visibility: hidden; */
-  /* will-change: transform; */
-}
-
-/* Improved section spacing with percentage-based layout */
-section {
-  padding: 5vh 5vw;
-  box-sizing: border-box;
-  position: relative;
-  z-index: 20;
-  min-height: 100vh;
+/* Icons - White background, black symbols */
+.icon {
+  background: var(--color-white);
+  color: var(--color-black);
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-weight: 700;
+  min-width: 2rem;
+  min-height: 2rem;
 }
 
-/* Button styles using v4 @apply syntax */
-.btn-primary {
-  @apply bg-[#0A2540] text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-gray-900;
+/* Cyan text for highlights */
+.text-cyan {
+  color: var(--color-cyan-blue) !important;
+  transition: opacity 0.3s ease-in-out;
 }
 
-.btn-secondary {
-  @apply bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-gray-700;
+/* Cyan text with body size for descriptions */
+.text-cyan-body {
+  color: var(--color-cyan-blue) !important;
+  font-size: var(--text-body) !important;
+  line-height: 1.6 !important;
+  font-weight: 600 !important;
+  transition: opacity 0.3s ease-in-out;
 }
 
-.btn-vivid {
-  @apply bg-vocal-primary text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-blue-700;
+/* Wallet adapter button override */
+.wallet-adapter-button {
+  background: var(--color-white) !important;
+  color: var(--color-black) !important;
+  font-family: var(--font-montserrat) !important;
+  font-weight: 700 !important;
 }
 
-/* Text utility classes */
-.text-vivid-white {
-  @apply text-white;
-}
+/* Typography helpers */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
 
-.text-ultra-white {
-  @apply text-white;
-}
+/* Spacing helpers */
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-12 { margin-bottom: clamp(2rem, 5vw, 3rem); }
 
-/* Enhanced Gradient Buttons */
-.btn-gradient-vivid {
-  background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
-  border: 2px solid rgba(255, 255, 255, 0.6);
-  color: #ffffff;
-  transition: all 0.3s ease;
-}
+/* Layout helpers */
+.flex { display: flex; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-center { justify-content: center; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
 
-.btn-gradient-vivid:hover {
-  background: linear-gradient(135deg, #1a1a1a 0%, #333333 50%, #1a1a1a 100%);
-  border-color: rgba(255, 255, 255, 0.9);
-  transform: translateY(-2px);
-}
+/* Border radius helpers */
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-full { border-radius: 50%; }
 
-/* Enhanced Login Button */
-.login-btn {
-  background: linear-gradient(135deg, #000000 0%, #2d2d2d 50%, #000000 100%);
-  border: 3px solid rgba(255, 255, 255, 0.7);
-  color: #ffffff;
-}
+/* Width/Height helpers */
+.w-6 { width: 1.5rem; }
+.h-6 { height: 1.5rem; }
+.w-8 { width: 2rem; }
+.h-8 { height: 2rem; }
+.w-12 { width: 3rem; }
+.h-12 { height: 3rem; }
+.w-16 { width: 4rem; }
+.h-16 { height: 4rem; }
+.w-20 { width: 5rem; }
+.h-20 { height: 5rem; }
+
+/* Font weight helpers */
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+
+/* Auto margin for centering */
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* Flex shrink */
+.flex-shrink-0 { flex-shrink: 0; }
