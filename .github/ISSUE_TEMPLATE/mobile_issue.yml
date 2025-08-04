@@ -1,0 +1,203 @@
+name: 📱 Mobile Issue
+description: Report issues specific to the mobile app (React Native/Expo)
+title: "[Mobile]: "
+labels: ["mobile", "triage"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a mobile-specific issue! Please provide detailed information about your mobile environment.
+
+  - type: dropdown
+    id: device_type
+    attributes:
+      label: Device Type
+      description: What type of device are you using?
+      options:
+        - iOS Device
+        - Android Device
+        - iOS Simulator
+        - Android Emulator
+    validations:
+      required: true
+
+  - type: input
+    id: device_model
+    attributes:
+      label: Device Model
+      description: Specific device model and OS version
+      placeholder: "e.g., iPhone 14 Pro (iOS 17.2) or Samsung Galaxy S23 (Android 14)"
+    validations:
+      required: true
+
+  - type: input
+    id: expo_version
+    attributes:
+      label: Expo Version
+      description: What version of Expo are you using?
+      placeholder: "e.g., 50.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: react_native_version
+    attributes:
+      label: React Native Version
+      description: What version of React Native?
+      placeholder: "e.g., 0.79.5"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: development_mode
+    attributes:
+      label: Development Mode
+      description: How are you running the app?
+      options:
+        - Expo Go (Development)
+        - Development Build
+        - Production Build
+        - Expo Web
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Issue Description
+      description: A clear and concise description of the mobile-specific issue
+      placeholder: Describe what's happening on mobile that shouldn't be
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Mobile-specific steps to reproduce the behavior
+      placeholder: |
+        1. Open the app on mobile device
+        2. Navigate to '...'
+        3. Tap on '...'
+        4. See error/issue
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Mobile Behavior
+      description: What should happen on mobile?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Mobile Behavior
+      description: What actually happens on mobile?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: touch_interaction
+    attributes:
+      label: Touch Interaction Issue
+      description: Is this related to touch interactions?
+      options:
+        - "Yes - Touch targets too small"
+        - "Yes - Gestures not working"
+        - "Yes - Scrolling issues"
+        - "Yes - Other touch problems"
+        - "No"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: orientation
+    attributes:
+      label: Screen Orientation
+      description: Does this issue occur in specific orientations?
+      options:
+        - Portrait only
+        - Landscape only
+        - Both orientations
+        - Not orientation-specific
+    validations:
+      required: true
+
+  - type: dropdown
+    id: performance
+    attributes:
+      label: Performance Related
+      description: Is this a performance issue?
+      options:
+        - "Yes - App crashes"
+        - "Yes - Slow rendering"
+        - "Yes - Memory issues"
+        - "Yes - Battery drain"
+        - "No"
+    validations:
+      required: true
+
+  - type: textarea
+    id: native_features
+    attributes:
+      label: Native Features Involved
+      description: Which native mobile features are involved? (if any)
+      placeholder: |
+        - Camera
+        - Microphone (voice features)
+        - Push notifications
+        - Biometric authentication
+        - File system
+        - Other: ...
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots/Screen Recordings
+      description: Mobile screenshots or screen recordings showing the issue
+      placeholder: Drag and drop images/videos here
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Mobile Logs
+      description: Console logs, crash reports, or error messages from mobile
+      render: shell
+
+  - type: dropdown
+    id: web_comparison
+    attributes:
+      label: Web vs Mobile
+      description: Does this issue occur on the web version?
+      options:
+        - "Mobile only"
+        - "Both mobile and web"
+        - "Haven't tested web"
+        - "Web works fine"
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Mobile Context
+      description: Any other mobile-specific context or information
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Checklist
+      description: Please confirm the following
+      options:
+        - label: I have tested this on a physical device (not just simulator/emulator)
+          required: false
+        - label: I have checked if this issue exists on the web version
+          required: true
+        - label: I have provided device and Expo version information
+          required: true
+        - label: I have searched existing mobile issues
+          required: true

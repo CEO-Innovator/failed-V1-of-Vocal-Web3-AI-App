@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 General Discussion
+    url: https://github.com/GiulianoAgentic/vocal-web3-ai/discussions
+    about: Ask questions, share ideas, or discuss the project with the community
+  - name: 📚 Documentation
+    url: https://github.com/GiulianoAgentic/vocal-web3-ai/wiki
+    about: Check out our documentation and guides
+  - name: 🔐 Security Issues
+    url: https://github.com/GiulianoAgentic/vocal-web3-ai/security/advisories/new
+    about: Report security vulnerabilities privately
