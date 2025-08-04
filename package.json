@@ -25,6 +25,7 @@
     "@supabase/supabase-js": "^2.52.1",
     "@tailwindcss/postcss": "^4.1.11",
     "@vapi-ai/web": "^2.3.8",
+    "@web3icons/react": "^4.0.19",
     "cors": "^2.8.5",
     "expo": "^53.0.20",
     "expo-router": "^5.1.4",

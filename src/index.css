@@ -4,11 +4,11 @@
 @import "./responsive.css";
 @import "./components.css";
 
-@theme {
+:root {
   /* Colors - Auto-generated from src/config/colors.ts */
   --color-black: #000000;
   --color-white: #ffffff;
-  --color-primary-bg: #0A2540;
+  --color-primary-bg: #001932;
   --color-cyan-blue: #00D4FF;
   --color-error: #EF4444;
   --color-warning: #F59E0B;
@@ -45,4 +45,12 @@ body {
   color: var(--color-white);
   margin: 0;
   padding: 0;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }

@@ -1,26 +1,18 @@
 import React from 'react';
-import { HeroSection } from '../components/sections/HeroSection';
-import { HowItWorks } from '../components/sections/HowItWorks';
-import { AssetsSwaps } from '../components/sections/AssetsSwaps';
-import { SecurityResponsibility } from '../components/sections/SecurityResponsibility';
-import { BannedActivities } from '../components/sections/BannedActivities';
-import { PricingPlans } from '../components/sections/PricingPlans';
-import { Roadmap } from '../components/sections/Roadmap';
-import { AboutUs } from '../components/sections/AboutUs';
-import { CTA } from '../components/sections/CTA';
+import { HeroSection } from '../components/sections/herosection';
+import { HowItWorks } from '../components/sections/howitworks';
+import { SupportedFeatures } from '../components/sections/SupportedFeatures';
+import { SecurityCompliance } from '../components/sections/SecurityCompliance';
+import { PricingPlans } from '../components/sections/pricingplans';
 
 export const HomePage: React.FC = () => {
   return (
     <div className="page-container">
       <HeroSection />
       <HowItWorks />
-      <AssetsSwaps />
-      <SecurityResponsibility />
-      <BannedActivities />
+      <SupportedFeatures />
+      <SecurityCompliance />
       <PricingPlans />
-      <Roadmap />
-      <AboutUs />
-      <CTA />
     </div>
   );
 };

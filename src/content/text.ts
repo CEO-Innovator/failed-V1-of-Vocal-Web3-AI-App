@@ -1,206 +1,115 @@
 export const textContent = {
   hero: {
     rotatingTexts: [
-      "We aren't a Wallet, We are the Bridge that Connects Voice-First with Web3",
-      "UK Banks Cancelled Our CEO Visionary so he Decided to make Web3 User Experience Simpler & Faster",
-      "Simple Learning Curve you Are Familiar With its like calling your Friend",
-      "Powered by Coingecko for Real Time Insights & Research"
+      "2 Weeks of Alpha Connect Plan free no Limits",
+      "You're solely Responsible for your commands",
+      "Coingecko Powered Research Free Forever",
+      "Beginner friendly easy to Short tutorials"
     ],
-    mainTitle: "Meet your voice-first Web3 AI banker that lets you buy, sell & swap crypto in the fastest, interface-less way possible on Web3 over a phone call.",
-    subtitle: "Experience the future of decentralized finance with our AI-powered voice assistant.",
-    ctaButton: "Get Started"
+    mainTitle: "Vocal Web3 AI",
+    subtitle: "We provide the ready to go bridge infrastructure connecting Web3 powered by Smart Contracts to your own AI Phone Caller Agent which we will teach you how to build & link with your private wallet,Simple & FastSet up within 2 hours.",
+    ctaButton: "Start 2-Weeks Free Trial"
   },
   
   howItWorks: {
     title: "How It Works",
     steps: [
       {
-        title: "Call",
-        description: "Simply call our dedicated phone number to connect with your AI banker."
+        title: "Register",
+        description: "Sign up with email + phone + PIN. No payment details required."
       },
       {
-        title: "Speak",
-        description: "Tell our AI what you want to do - buy, sell, swap, or get market insights."
+        title: "Learn Setup",
+        description: "Follow our 30-minute tutorial to set up your chosen AI service with our prompts."
       },
       {
-        title: "Confirm",
-        description: "Review and confirm your transaction through voice commands."
+        title: "Connect Infrastructure",
+        description: "We provide the secure bridge connecting your AI to Web3 smart contracts."
       },
       {
-        title: "Execute",
-        description: "Your transaction is executed securely on the blockchain."
+        title: "Fastest Web3 Transactions are powered by your own AI Phone Callers",
+        description: "Say Send 200USD worth of Ethereum to Mom' - your AI routes your Commands to our infrastructure for us to route your Commands to Smart Contract Provider for execution."
       }
-    ],
-    queryDescription: "Query about Real Time Web3 Insight or your Token Balance vs Total Balance.",
-    diveDeeper: "Dive Deeper.",
-    detailedDescription: "Become one of the First People on Earth that have been introduced to the Interface Less Web3 Era of Transacting powered by your Middle Man acting Voice-First AI sending your Voice Signature Request across to a Trusted Smart Contract Provider for Safe, Faster Execution."
+    ]
   },
 
   assetsSwaps: {
-    title: "Assets & Swaps",
+    title: "Supported Features",
     features: [
       {
-        title: "Government-Backed Stablecoins",
-        description: "We are ready for government-backed USD stablecoins."
+        title: "USD-Backed Stablecoin Ready",
+        description: "We are aWaiting the USD-backed stablecoin to be approved based on the the Genius Act signed by US Gov in July 2025."
       },
       {
-        title: "Lower Volatility",
-        description: "We encourage storing and transacting in stablecoins for lower volatility."
+        title: "Token Swaps (Coming Soon)",
+        description: "Quick token swapping through 1inch protocol integration."
       },
       {
-        title: "Fast Token Swaps",
-        description: "You are free to use our AI to swap your existing tokens with speed."
+        title: "Non-Custodial Connection",
+        description: "Your crypto stays in your wallet, your AI agent stays in your management - we just connect them to smart contracts on demand."
       },
       {
-        title: "Transaction Automations",
-        description: "Set up transaction automations from within the interface (coming soon)."
-      },
-      {
-        title: "Non-Custodial",
-        description: "Your Crypto remains in your existing private wallet we are just providers of the Bridge Between Voice-First AI Technology & Web3 Transacting"
+        title: "Smart Contract Security",
+        description: "All transactions processed through Safe Global smart contracts & we will integrate other Providers that will enahnce your experience in future too!"
       }
     ]
   },
 
   securityResponsibility: {
-    title: "Security & Responsibility",
+    title: "Security & Compliance",
     features: [
       {
-        title: "Legal Compliance",
-        description: "All transactions are monitored for regulatory compliance and anti-money laundering."
+        title: "AML Wallet Compliance",
+        description: "Smart contract audits and compliance handled through AML Bot. We may decline or ban Alpha Connect features to high-risk wallets that might use our infrastructure for unlawful purposes."
       },
       {
-        title: "Risk Management",
-        description: "Advanced risk assessment algorithms protect against fraudulent activities."
+        title: "Enhanced Security Approach",
+        description: "We eliminated hallucination risks - only allowing transactions to pre-approved wallet addresses. These go through AML checks so we can warn you against scams & high-risk wallets."
       },
       {
-        title: "Voice Security",
-        description: "Voice biometric authentication ensures only you can access your account."
+        title: "Phone Verification (Coming Soon)",
+        description: "Secure access through phone number authentication and PIN protection."
       },
       {
-        title: "Global Monitoring",
-        description: "We actively monitor public wallet activity for legal compliance and will instantly ban any account suspected of criminal abuse."
-      }
-    ]
-  },
-
-  bannedActivities: {
-    title: "Banned Activities",
-    subtitle: "We maintain strict policies to ensure legal compliance and user safety.",
-    activities: [
-      {
-        title: "Money Laundering",
-        description: "Any form of money laundering or attempts to disguise the origins of funds."
-      },
-      {
-        title: "Terrorist Financing",
-        description: "Funding or supporting terrorist organizations or activities."
-      },
-      {
-        title: "Fraud & Scams",
-        description: "Fraudulent activities, Ponzi schemes, or any form of financial scams."
-      },
-      {
-        title: "Illegal Goods",
-        description: "Trading or purchasing illegal goods, drugs, weapons, or stolen items."
+        title: "Zero Tolerance Policy",
+        description: "We will not tolerate our infrastructure being abused and actively monitor for criminal activity."
       }
     ]
   },
 
   pricingPlans: {
     title: "Choose Your Plan",
-    subtitle: "Select the perfect plan for your Web3 journey",
-    
     freePlan: {
-      title: "Free Plan",
-      price: "Pay-as-you-go",
+      title: "Free Forever",
+      price: "$0/month",
       features: [
-        "Limited daily access to chat with your Vocal Web3 AI researcher.",
-        "Rent a phone number at $10/month.",
-        "Pre-pay call credits at $0.50 per minute."
+        "Coingecko insights & research",
+        "Zapier Gmail MCP for email delivery",
+        "Complete tutorials + prompt library",
+        "AI setup recommendations",
+        "Community support"
       ]
     },
-
-    betaPlan: {
-      title: "Beta Plan",
-      price: "$50/month",
-      badge: "Elegant Web3 Deal",
-      features: [
-        "Includes a free dedicated phone number.",
-        "Includes 100 minutes of free calls per month.",
-        "Additional minutes at $0.25 per minute.",
-        "Higher Call limits per day to use Vocal Web3 AI researcher.",
-        "Connect & chat to transact with your MetaMask Wallet, powered by AI."
-      ]
-    },
-
     alphaPlan: {
-      title: "Alpha Plan",
-      price: "Coming Soon",
+      title: "Alpha Connect",
+      price: "$79/month",
+      badge: "First 100 Users",
       features: [
-        "Everything in Beta, plus:",
-        "Voice-first AI acts as middle man to leverage smart contracts powered by Safe Wallet Global, Other Well Known Smart Contract providers.",
-        "Up to $50/month in gas fees covered ($4 per transaction).",
-        "Aggressive gas for high success rate.",
-        "KYC required for higher limits."
-      ]
+        "Everything in Free Forever, plus:",
+        "Unlimited secure transactions",
+        "AML wallet compliance (required)",
+        "Priority support",
+        "Coming soon: MetaMask Chat Wallet AI",
+        "Coming soon: Custom Automations",
+        "Coming soon: Visa Debit Cards"
+      ],
+      note: "Price increases after first 100 users"
     }
   },
 
-  roadmap: {
-    title: "Roadmap",
-    subtitle: "Our journey to revolutionize Web3 accessibility",
-    phases: [
-      {
-        title: "Phase 1: Foundation",
-        description: "Launch voice-first AI banking platform with basic trading capabilities."
-      },
-      {
-        title: "Phase 2: Integration",
-        description: "Integrate with major DeFi protocols and expand supported cryptocurrencies."
-      },
-      {
-        title: "Phase 3: Advanced Features",
-        description: "Add portfolio management, yield farming, and advanced trading strategies."
-      },
-      {
-        title: "Phase 4: Global Expansion",
-        description: "Multi-language support and regulatory compliance in major markets."
-      }
-    ]
-  },
-
-  aboutUs: {
-    title: "About Us",
-    sections: [
-      {
-        title: "Our Team",
-        description: "We are a passionate team of blockchain developers, AI researchers, and UX designers committed to making Web3 accessible to everyone through voice technology."
-      },
-      {
-        title: "Our Mission",
-        description: "To democratize access to decentralized finance by creating the world's first voice-first Web3 AI banking platform that anyone can use, regardless of technical expertise."
-      },
-      {
-        title: "Our Vision",
-        description: "A future where interacting with blockchain technology is as simple as having a conversation, making DeFi accessible to billions of people worldwide."
-      }
-    ]
-  },
-
-  cta: {
-    title: "Ready to Experience Voice-First Web3?",
-    description: "Join the future of decentralized finance with our AI-powered voice assistant.",
-    button: "Sign up for free now"
-  },
-
-  common: {
-    buttons: {
-      getStarted: "Get Started",
-      signUp: "Sign up for free now",
-      learnMore: "Learn More",
-      tryNow: "Try Now"
-    }
+  buttons: {
+    getStarted: "Start Free Forever",
+    alphaConnect: "Try Alpha Connect"
   }
 };
 

@@ -1,4 +1,4 @@
-/* Buttons - White background, black text */
+/* Buttons - Simple black text on white background */
 button {
   background: var(--color-white);
   color: var(--color-black);
@@ -6,18 +6,12 @@ button {
   font-weight: 700;
   border-radius: 0.5rem;
   padding: clamp(0.75rem, 2vw, 1rem) clamp(1.5rem, 4vw, 2rem);
-  transition: all 0.2s ease;
   min-height: 44px;
   border: none;
   cursor: pointer;
   font-size: clamp(1rem, 2.5vw, 1.25rem);
   display: block;
   margin: 0 auto;
-}
-
-button:hover {
-  background-color: #f0f0f0;
-  transform: translateY(-1px);
 }
 
 /* Icons - White background, black symbols */
@@ -108,3 +102,102 @@ button:hover {
 
 /* Flex shrink */
 .flex-shrink-0 { flex-shrink: 0; }
+
+/* Pricing Components */
+.pricing-card {
+  background: var(--color-container-bg);
+  border: 1px solid var(--color-cyan-blue-10);
+  border-radius: 1rem;
+  padding: 2rem;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.pricing-card:hover {
+  border-color: var(--color-cyan-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px var(--color-cyan-blue-10);
+}
+
+.pricing-card-featured {
+  border-color: var(--color-cyan-blue);
+  background: var(--color-container-bg);
+}
+
+.pricing-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.pricing-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.pricing-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 0.5rem;
+}
+
+.pricing-price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-cyan-blue);
+}
+
+.pricing-features {
+  margin-bottom: 2rem;
+}
+
+.pricing-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-white);
+}
+
+.pricing-check {
+  color: var(--color-cyan-blue);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.pricing-note {
+  font-size: 0.875rem;
+  color: var(--color-white);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.pricing-button {
+  width: 100%;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.pricing-button-primary {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.pricing-button-secondary {
+  background: var(--color-white);
+  color: var(--color-black);
+}
