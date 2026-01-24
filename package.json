@@ -30,7 +30,7 @@
     "expo": "^53.0.20",
     "expo-router": "^5.1.4",
     "expo-status-bar": "^2.2.3",
-    "express": "^5.1.0",
+    "express": "^5.2.0",
     "gsap": "^3.13.0",
     "lucide-react": "^0.525.0",
     "react": "19.1.0",
